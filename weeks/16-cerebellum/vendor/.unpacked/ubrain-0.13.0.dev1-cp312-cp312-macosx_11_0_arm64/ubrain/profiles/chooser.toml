@@ -1,0 +1,49 @@
+# The chooser: the player (the striatum) with an episodic memory that acts first, and
+# a hand-over between them -- the complementary learning system as a controller. Every
+# (situation, action, outcome) is bound into one decaying hippocampal store; at a
+# decision each action's recalled outcome is read and the best taken, one-shot
+# (memory is ahead early, where the striatum's table has barely moved). But the
+# store's votes sit in the crosstalk of every other pair it holds, and the striatum
+# overtakes it late where that crosstalk or its forgetting wins (the crossover law of
+# episodic control). So memory acts only while it can tell its arms apart -- its votes'
+# top-two margin above its own crosstalk scale ||x|| sqrt(2/d), read off the store with
+# no estimate in it --
+# and the striatum acts otherwise. Both learn from every outcome, on the action actually
+# taken, crediting every choice since the last outcome (a bandit: one; a maze: the
+# episode's).
+#
+# What the criterion is NOT (derived, and measured so): it measures separability,
+# not reliability. The store's margin grows as it fills, so memory's share of decisions
+# RISES even where the table has overtaken it; the hand-over tracks the better pure
+# controller within a derived shortfall, and an oracle that knew both curves would do
+# better. The same body runs on `player` (striatum alone) for the comparison.
+
+[brain]
+name = "chooser"
+contract = "1.0"
+
+[regions."hippocampus.episodic_control"]   # the measured store: d 256, decay 0.995 per outcome
+d = 256
+gamma = 0.995
+kappa = 1.0                     # the measured convention: act above one sigma of crosstalk (omit: always act)
+
+[regions."basal_ganglia.striatum"]         # the player's setting: eta 0.1, values from 0.5
+eta = 0.1
+q0 = 0.5
+credit = "episode"              # every choice since the last outcome (end-of-episode credit)
+
+[regions."control.handover"]                # memory's action when it acted, the striatum's otherwise
+
+[inputs]
+"hippocampus.episodic_control.state" = "situation"         # an event: which situation this is
+"hippocampus.episodic_control.reward" = "reward"           # the outcome of what was taken before it
+"hippocampus.episodic_control.taken" = "control.handover.choice"   # last tick's action, whoever chose it
+"basal_ganglia.striatum.state" = "situation"
+"basal_ganglia.striatum.reward" = "reward"
+"basal_ganglia.striatum.taken" = "control.handover.choice"
+"basal_ganglia.striatum.inhibit" = "hippocampus.episodic_control.confident"   # memory acts: the race is held
+"control.handover.memory" = "hippocampus.episodic_control.choice"
+"control.handover.habit" = "basal_ganglia.striatum.choice"
+
+[outputs]
+action = "control.handover.choice"

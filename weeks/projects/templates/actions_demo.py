@@ -99,6 +99,12 @@ ACTIONS = {
     17: ("side_step", dict(distance=0.08)),                     # + = to the left
     18: ("turn", dict(angle=0.8)),                              # + = to the left
     19: ("kick", dict(foot="right", strength=1.0)),             # a ball appears in front of the foot
+    20: ("sway", dict(amount=0.07, count=4)),
+    21: ("wave", dict(arm="left", count=5, speed=1.5)),
+    22: ("clap", dict(count=5, speed=2.0)),
+    23: ("twist", dict(angle=0.5)),
+    24: ("squat", dict(depth=0.18, seconds=1.5)),
+    25: ("raise_arms", dict(which="both", angle=2.0)),
 }
 
 # =============================================================================
@@ -107,26 +113,43 @@ ACTIONS = {
 #    foot ("on_left" before "right_knee_up"), and on one foot move one thing at a time
 #    (arms OR a foot). Measured: stands at every tempo from 0.5 to 1.35, falls from 1.4.
 # =============================================================================
+
+
 DANCE = [
+    # Opening
+    ("home", 1.0),
     ("arms_out", 1.0),
+    ("arms_up", 1.0),
+
+    # Side-to-side movement
     ("arms_up+sway_left", 1.0),
     ("arms_up+sway_right", 1.0),
+
+    # Body movements
     ("arms_bent+half_squat", 1.0),
     ("arms_out+twist_left", 1.0),
     ("arms_out+twist_right", 1.0),
-    ("on_left+arms_out", 1.5),
-    ("right_knee_up+arms_out", 1.0),
-    ("on_left+arms_out", 1.0),
-    ("arms_out", 1.5),
-    ("on_right+arms_out", 1.5),
-    ("left_knee_up+arms_out", 1.0),
-    ("on_right+arms_out", 1.0),
-    ("arms_out", 1.5),
+
+    # Leg movements (weight shift -> lift -> return)
+    ("on_left", 1.5),                # 1. Shift weight onto left foot first
+    ("on_left+right_knee_up", 1.2),  # 2. Lift right knee (keep arms still!)
+    ("on_left", 1.0),                # 3. Lower right foot before shifting
+    ("on_right", 1.5),               # 4. Shift weight onto right foot
+    ("on_right+left_knee_up", 1.2),  # 5. Lift left knee
+    ("on_right", 1.0),               # 6. Lower left foot
+
+    # Arm performance
+    ("arms_forward", 1.0),
     ("right_wave_a+bow", 1.0),
     ("right_wave_b+bow", 0.5),
     ("right_wave_a", 0.5),
+
+    # Ending
+    ("arms_out", 1.0),
     ("home", 1.0),
 ]
+
+
 DANCE_TEST = [("arms_forward+bow", 1.5), ("arms_forward+bow", 1.0), ("home", 1.5)]   # try e.
 
 # =============================================================================

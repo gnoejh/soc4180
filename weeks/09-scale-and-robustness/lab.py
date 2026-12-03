@@ -76,10 +76,14 @@ HERE = Path(__file__).resolve().parent
 WORLDS = {
     "nominal": dict(friction=1.0, mass=0.0, kp=1.0),
     "heavy (+15 kg)": dict(friction=1.0, mass=15.0, kp=1.0),
-    "ice (friction 0.2)": dict(friction=0.2, mass=0.0, kp=1.0),
-    "weak servos (kp 0.6)": dict(friction=1.0, mass=0.0, kp=0.6),
+    "extreme (+25 kg)": dict(friction=1.0, mass=25.0, kp=1.0),
+    "ice": dict(friction=0.2, mass=0.0, kp=1.0),
+    "extreme ice": dict(friction=0.1, mass=0.0, kp=1.0),
+    "weak servos": dict(friction=1.0, mass=0.0, kp=0.5),
+    "very weak servos": dict(friction=1.0, mass=0.0, kp=0.4),
 }
-PUSHES = (0, 60, 80, 100, 120)        # newtons, sideways, 0.2 s
+
+PUSHES = (0, 60, 80, 100, 120, 140, 160)
 
 
 # -----------------------------------------------------------------------------

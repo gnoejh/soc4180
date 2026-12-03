@@ -1,0 +1,21 @@
+# The observer: a body with a plugged-in sense (a camera through CLIP, a microphone,
+# a text stream) whose items the hippocampus writes into one episode, slot by slot,
+# and recalls by slot on a cue. What it recalls is a code of the sense's vocabulary,
+# so the body (or the app) can say WHAT was seen. Its accuracy is the sense's
+# certificate: ubrain.certify(codec, sample, d).
+
+[brain]
+name = "observer"
+contract = "1.0"
+
+[regions."hippocampus.episode"]
+slots = 64
+
+[inputs]
+"hippocampus.episode.item" = "camera"          # a codec channel: plug a Sense in
+"hippocampus.episode.recall" = "recall"        # an event: which slot to recall
+"hippocampus.episode.boundary" = "boundary"    # an event: the episode ends
+
+[outputs]
+memory = "hippocampus.episode.recalled"        # the recalled code
+remembered = "hippocampus.episode.index"       # which vocabulary item it is

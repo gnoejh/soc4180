@@ -1,0 +1,51 @@
+# The attender: a body with a plugged-in sense that NOTICES. Each item seen is judged
+# against the last few it saw by the salience network's novelty statistic (1 - the
+# largest cosine), whose null is exact: the threshold is derived so that a
+# fresh item is mistaken for a familiar one at the false-alarm rate alpha. Novel items
+# are written into the hippocampal episode; familiar ones are skipped (a gate on the
+# write, the gate's law: a trade of load against coverage). A novel item is also a
+# DEMAND on the mode controller (the network triangle): the system plans and
+# stays in executive mode while novel items keep coming, and falls back to the default
+# mode when nothing new is pending. Its first idle tick ends the episode, which is
+# REPLAYED into the cortex under fresh index keys -- consolidation when idle, the
+# default mode's job (consolidation by replay, timed by the default mode).
+#
+# The derived threshold assumes codes that look like random directions in the
+# workspace (white codes, as the sense prepares them). A codec whose items crowd a cone
+# or a low-rank subspace makes fresh items look familiar: certify() the codec first.
+
+[brain]
+name = "attender"
+contract = "1.0"
+
+[regions."salience.gate"]
+window = 8                      # judged against the last 8 items that arrived
+alpha = 0.05                    # P(a fresh item judged familiar): the threshold is derived from it
+
+[regions."modes.controller"]
+arm = "triangle"                # plan iff a demand is pending (always_cen, always_dmn, coin: the comparisons)
+policy = "interrupt"            # a surprise (none is wired here) abandons the chunk
+k = 4                           # executive ticks per demand: attending, before idling is possible
+
+[regions."hippocampus.episode"]
+slots = 64
+
+[regions."cortex.store"]        # one tick is one event: gamma 1.0 forgets nothing
+gamma = 1.0
+replay_eta = 1.0
+
+[inputs]
+"salience.gate.item" = "camera"                         # a codec channel: plug a Sense in
+"modes.controller.novel" = "salience.gate.novel"        # a novel item is a demand
+"hippocampus.episode.item" = "salience.gate.passed"     # novel items only
+"hippocampus.episode.recall" = "recall"                 # an event: which slot of the episode
+"hippocampus.episode.boundary" = "modes.controller.idle"  # default mode: the episode ends, replayed
+"cortex.store.replay" = "hippocampus.episode.replay"
+"cortex.store.recall" = "recollect"                     # an event: which consolidated memory
+
+[outputs]
+memory = "hippocampus.episode.recalled"
+remembered = "hippocampus.episode.index"
+recollection = "cortex.store.recalled"
+recollected = "cortex.store.index"
+mode = "modes.controller.mode"                          # 1 executive, 0 default mode

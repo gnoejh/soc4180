@@ -1,0 +1,33 @@
+# The rememberer: the observer with a cortex behind it -- the memory system. The
+# hippocampus writes what a sense delivers into one episode, slot by slot, in one
+# shot; when the episode ends (a boundary: an idle moment, an event boundary) it
+# REPLAYS every slot it can retrieve into the cortex, which stores them under fresh
+# index keys as one event (consolidation by indexing). The episode is cleared;
+# the cortex keeps what was replayed, slowly forgotten under passive decay, and a
+# cue recalls the n-th consolidated memory. Retrieval errors are stored faithfully:
+# the cortex recalls what the hippocampus retrieved, not what was seen.
+
+[brain]
+name = "rememberer"
+contract = "1.0"
+
+[regions."hippocampus.episode"]
+slots = 64
+
+[regions."cortex.store"]    # one tick is one event: gamma 1.0 forgets nothing (forgetting
+gamma = 1.0                 # was measured at 0.8-0.95 per write event; a body ticking
+eta = 1.0                   # at 50 Hz wants gamma near 1, or a wiring that ticks per event)
+replay_eta = 1.0
+
+[inputs]
+"hippocampus.episode.item" = "camera"           # a codec channel: plug a Sense in
+"hippocampus.episode.recall" = "recall"         # an event: which slot of the episode
+"hippocampus.episode.boundary" = "boundary"     # an event: the episode ends and is replayed
+"cortex.store.replay" = "hippocampus.episode.replay"
+"cortex.store.recall" = "recollect"             # an event: which consolidated memory
+
+[outputs]
+memory = "hippocampus.episode.recalled"
+remembered = "hippocampus.episode.index"
+recollection = "cortex.store.recalled"
+recollected = "cortex.store.index"

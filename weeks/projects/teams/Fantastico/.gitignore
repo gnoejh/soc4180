@@ -4,3 +4,5 @@ checkpoints/partial/
 # internal team notes: shared in the team chat, not part of the submission
 ROLES.md
 P8_HANDOFF.md
+# run logs are evidence (the repo root ignores *.log)
+!*.log

@@ -1,3 +1,6 @@
 quick/
 checkpoints/partial/
 .run_all.lock
+# internal team notes: shared in the team chat, not part of the submission
+ROLES.md
+P8_HANDOFF.md

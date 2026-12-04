@@ -6,7 +6,8 @@
 | `project.py` | the experiment: test worlds x policies x exact pushes -> `results.csv`, the table, thresholds, `CHECK`, a replay; `--train` trains one policy |
 | `light_vec.py` | torch-free worker processes (see *Memory* below) |
 | `proposal.md` | the proposal draft (fill in names, date, prediction before the first real run) |
-| `results.csv` | written by the evaluation (one row per episode) |
+| `results.csv` | written by the evaluation (one row per episode); `results_back.csv`, `results_any.csv`: the extra tests |
+| `plot.py` | reads a results file, prints report §4's tables, saves `thresholds.png` (`--csv`, `--png` for the extra tests) |
 | `checkpoints/` | trained policies `push_<world>_s<seed>.zip`, learning curve `.csv`, settings `.json` (~575 kB each, commit them) |
 | `logs/` | the output of every training run and of the evaluation |
 | `report.md` | to write in week 15, from `../../templates/report.md` |

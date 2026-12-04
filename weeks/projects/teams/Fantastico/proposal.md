@@ -1,6 +1,6 @@
 # Project proposal (one page)
 
-**Team:** Fantastico · **Members:** Arman Mannapov (A), Maxkamov Shoxrux (B), <name of C>, <name of D> · **Catalogue entry:** P8 · **Date:** 2026-12-04
+**Team:** Fantastico · **Members:** Arman Mannapov (A), Maxkamov Shoxrux (B), Muhammad (C), <name of D> · **Catalogue entry:** P8 · **Date:** 2026-12-04
 
 ## 1. The question (one sentence)
 

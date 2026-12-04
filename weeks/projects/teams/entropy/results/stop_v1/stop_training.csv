@@ -1,0 +1,33 @@
+agent,lam,train_seed,train_reward,params
+rule_evidence,1,,0.3135,a=0.04 |az|<=5 moved<=2 tau=10
+ppo_evidence,1,0,0.4284,
+ppo_evidence,1,1,0.4198,
+ppo_evidence,1,2,0.4256,
+rule_evidence,3,,0.3035,a=0.04 |az|<=5 moved<=2 tau=10
+ppo_evidence,3,0,0.0,
+ppo_evidence,3,1,0.0,
+ppo_evidence,3,2,0.0,
+rule_evidence,10,,0.2767,a=0.2 |az|<=5 moved<=2 tau=10
+ppo_evidence,10,0,0.0,
+ppo_evidence,10,1,0.0,
+ppo_evidence,10,2,0.0,
+rule_evidence,30,,0.2285,a=0.44 |az|<=4 moved<=5 tau=10
+ppo_evidence,30,0,0.0,
+ppo_evidence,30,1,0.0,
+ppo_evidence,30,2,0.0,
+rule_confidence,1,,0.1986,a=0.86 |az|<=4 moved<=360 tau=5
+ppo_confidence,1,0,0.0,
+ppo_confidence,1,1,0.0,
+ppo_confidence,1,2,0.0,
+rule_confidence,3,,0.083,a=0.9598 |az|<=4 moved<=360 tau=5
+ppo_confidence,3,0,0.0,
+ppo_confidence,3,1,0.0,
+ppo_confidence,3,2,0.0,
+rule_confidence,10,,0.0535,a=0.9796 |az|<=4 moved<=5 tau=5
+ppo_confidence,10,0,0.0,
+ppo_confidence,10,1,0.0,
+ppo_confidence,10,2,0.0,
+rule_confidence,30,,0.0535,a=0.9796 |az|<=4 moved<=5 tau=5
+ppo_confidence,30,0,0.0,
+ppo_confidence,30,1,0.0,
+ppo_confidence,30,2,0.0,

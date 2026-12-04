@@ -1,0 +1,53 @@
+PART 3: when to stop looking. Decisions every 0.1 s from the first picture; LOOK costs 0.02 a tick.
+PPO: median of 3 training seeds. 'test' = seeds 1-20, 'fresh' = 401-500, light x 1. Times in seconds.
+reward = mean reward per scene at that lambda (schedule and oracle scored at lambda 10 in the header rows).
+
+                                 test (of 20 + 20)                      fresh (of 100 + 100)             
+agent              lambda    ok  FD  t ok t abs  reward     ok   FD  t ok t abs  reward of oracle
+oracle (truth)               20   0  0.37  0.00  +0.463    100    0  0.26  0.00  +0.474      100%
+schedule 2 s           10    19   0  2.00  2.00  +0.075     99    0  2.00  2.00  +0.095       20%
+
+ppo_evidence            1    18   0  0.27  0.00  +0.423     99    0  0.29  0.00  +0.466       98%
+  rule_evidence         1    19   0  0.40  1.00  +0.335    100    0  0.40  1.00  +0.360       76%
+                          (rule: a=0.04 |az|<=5 moved<=2 tau=10; training reward rule +0.314, PPO +0.428, +0.420, +0.426)
+ppo_evidence            3     0   0  0.00  0.00  +0.000      0    0  0.00  0.00  +0.000        0%
+  rule_evidence         3    19   0  0.40  1.00  +0.335    100    0  0.40  1.00  +0.360       76%
+                          (rule: a=0.04 |az|<=5 moved<=2 tau=10; training reward rule +0.303, PPO +0.000, +0.000, +0.000)
+ppo_evidence           10     0   0  0.00  0.00  +0.000      0    0  0.00  0.00  +0.000        0%
+  rule_evidence        10    19   0  0.40  1.00  +0.335     99    0  0.41  1.00  +0.354       75%
+                          (rule: a=0.2 |az|<=5 moved<=2 tau=10; training reward rule +0.277, PPO +0.000, +0.000, +0.000)
+ppo_evidence           30     0   0  0.00  0.00  +0.000      0    0  0.00  0.00  +0.000        0%
+  rule_evidence        30    19   0  0.39  1.00  +0.336     93    0  0.43  1.00  +0.322       68%
+                          (rule: a=0.44 |az|<=4 moved<=5 tau=10; training reward rule +0.229, PPO +0.000, +0.000, +0.000)
+
+ppo_confidence          1     0   0  0.00  0.00  +0.000      0    0  0.00  0.00  +0.000        0%
+  rule_confidence       1    16   1  0.25  0.49  +0.226     79    5  0.27  0.49  +0.233       49%
+                          (rule: a=0.86 |az|<=4 moved<=360 tau=5; training reward rule +0.199, PPO +0.000, +0.000, +0.000)
+ppo_confidence          3     0   0  0.00  0.00  +0.000      0    0  0.00  0.00  +0.000        0%
+  rule_confidence       3    16   0  0.27  0.50  +0.173     74    0  0.29  0.50  +0.126       27%
+                          (rule: a=0.9598 |az|<=4 moved<=360 tau=5; training reward rule +0.083, PPO +0.000, +0.000, +0.000)
+ppo_confidence         10     0   0  0.00  0.00  +0.000      0    0  0.00  0.00  +0.000        0%
+  rule_confidence      10    10   0  0.40  0.50  +0.160     27    0  0.44  0.50  +0.041        9%
+                          (rule: a=0.9796 |az|<=4 moved<=5 tau=5; training reward rule +0.053, PPO +0.000, +0.000, +0.000)
+ppo_confidence         30     0   0  0.00  0.00  +0.000      0    0  0.00  0.00  +0.000        0%
+  rule_confidence      30    10   0  0.40  0.50  +0.160     27    0  0.44  0.50  +0.041        9%
+                          (rule: a=0.9796 |az|<=4 moved<=5 tau=5; training reward rule +0.053, PPO +0.000, +0.000, +0.000)
+
+CONVERGENCE: 3/24 PPO policies reach the best sequential rule's training reward (within 0.02).
+
+Light sweep (test seeds 1-20 at each light; lambda 10, PPO median of 3 seeds): ok/20, false done/20, mean time on present
+x1.0     schedule_verify   19  0 2.00s      ppo_evidence 10   0  0 0.00s     rule_evidence 10  19  0 0.40s    ppo_confidence 10   0  0 0.00s
+x0.7     schedule_verify   18  0 2.00s      ppo_evidence 10   0  0 0.00s     rule_evidence 10  17  0 0.47s    ppo_confidence 10   0  0 0.00s
+x0.5     schedule_verify   17  0 2.00s      ppo_evidence 10   0  0 0.00s     rule_evidence 10  17  0 0.52s    ppo_confidence 10   0  0 0.00s
+x0.3     schedule_verify   10  0 2.00s      ppo_evidence 10   0  0 0.00s     rule_evidence 10  10  0 0.69s    ppo_confidence 10   0  0 0.00s
+x0.2     schedule_verify    4  0 2.00s      ppo_evidence 10   0  0 0.00s     rule_evidence 10   1  0 0.97s    ppo_confidence 10   0  0 0.00s
+x0.1     schedule_verify    0  0 2.00s      ppo_evidence 10   0  0 0.00s     rule_evidence 10   0  0 1.00s    ppo_confidence 10   0  0 0.00s
+
+S1 faster: PPO evidence decides on present balls in 0.00 s (schedule 2.00 s), 0/20 correct, 0/20 false done (predicted <= 0.6 s, >= 18, <= 1): FAILED
+S2 refuses sooner: absent balls refused in 0.00 s (predicted <= 1.0 s): HELD
+S3 the trap: PPO confidence 0/20 correct, 0/20 false done: FAILED
+S4 converged: 3/24 (predicted >= 20): FAILED
+S5 near the bound: PPO evidence earns 0% of the oracle's reward on fresh scenes (predicted >= 85 %): FAILED
+
+(a) absent false done 0/20  (b) present correct 0/20  (c) mean time on present 0.00 s
+PART 3 CHECK (a-c) FAIL   ((d), the live agreement, is printed by --live)

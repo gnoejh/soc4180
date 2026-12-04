@@ -1,0 +1,5 @@
+# written by every run on the local machine; not results
+data/reproduce_logs/
+data/rerun_*.csv
+data/fresh_results*.csv
+__pycache__/

@@ -1,0 +1,30 @@
+PART 2: learning when to refuse (PPO). Test seeds 1-20, light x 1. Median [min-max] over 3 training seeds.
+
+agent            lambda p* = l/(1+l)  present correct  absent false done  looks/scene
+verify                                          19/20               0/20
+twin                                            19/20              20/20
+confidence_rule                                 18/20               4/20
+rl_evidence           1         0.50     19 [19-19]/20        0 [0-0]/20         0.00
+rl_evidence           3         0.75     19 [19-19]/20        0 [0-0]/20         0.00
+rl_evidence          10         0.91     19 [19-19]/20        0 [0-0]/20         0.00
+rl_evidence          30         0.97      0 [0-19]/20        0 [0-0]/20         0.00
+
+rl_confidence         1         0.50     17 [17-18]/20        3 [3-3]/20         0.00
+rl_confidence         3         0.75      0 [0-0]/20        0 [0-0]/20         0.00
+rl_confidence        10         0.91      0 [0-0]/20        0 [0-0]/20         0.00
+rl_confidence        30         0.97      0 [0-0]/20        0 [0-0]/20         0.00
+
+Light sweep (test seeds 1-20 at each light level; RL agents: lambda 10, median of 3 seeds):
+ light                 verify            rl_evidence          rl_confidence                   twin
+       present ok / absent FD present ok / absent FD present ok / absent FD present ok / absent FD
+   1.0           19/20   0/20           19/20   0/20            0/20   0/20           19/20  20/20
+   0.7           19/20   0/20           18/20   0/20            0/20   0/20           19/20  20/20
+   0.5           18/20   0/20           18/20   0/20            0/20   0/20           19/20  20/20
+   0.3           10/20   0/20           10/20   0/20            0/20   0/20           14/20  20/20
+   0.2            4/20   0/20            0/20   0/20            0/20   0/20           10/20  20/20
+   0.1            0/20   0/20            0/20   0/20            0/20   0/20            3/20  20/20
+
+R3 (policy evidence, lambda 10, seed 0, all light levels): present balls the verifier refused but the learned agent got right: 0 []; the reverse: 5 [(3, 0.2), (8, 0.2), (9, 0.2), (18, 0.7), (20, 0.2)]; looked again on 0/84 balls already centred
+
+(a) rl_evidence absent false done 0/20  (b) present correct 19/20  (c) rl_confidence present correct 0/20, absent false done 0/20
+PART 2 CHECK (a-c) PASS   ((d), the live agreement, is printed by --live)

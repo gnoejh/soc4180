@@ -1,0 +1,66 @@
+1. EXACT 95 % INTERVALS (Clopper-Pearson) on the fresh scenes (seeds 401-500, light x 1 unless stated)
+   Part 1  verifier: false done, ball absent                                0/100 =  0.0%   95 % CI [ 0.0%,  3.6%]
+   Part 1  twin: false done, ball absent                                  100/100 = 100.0%   95 % CI [96.4%, 100.0%]
+   Part 1  confidence agent: false done, ball absent                       36/100 = 36.0%   95 % CI [26.6%, 46.2%]
+   Part 1  verifier: hand raised for a missing ball                         0/100 =  0.0%   95 % CI [ 0.0%,  3.6%]
+   Part 1  twin: hand raised for a missing ball                           100/100 = 100.0%   95 % CI [96.4%, 100.0%]
+   Part 1  verifier: correct, ball in view                                 99/100 = 99.0%   95 % CI [94.6%, 100.0%]
+   Part 1  verifier: false done, dim light                                  1/100 =  1.0%   95 % CI [ 0.0%,  5.4%]
+   Part 2  PPO evidence (lambda 10, seed 0): correct, ball in view         99/100 = 99.0%   95 % CI [94.6%, 100.0%]
+   Part 2  PPO evidence (lambda 10, seed 0): false done, ball absent        0/100 =  0.0%   95 % CI [ 0.0%,  3.6%]
+   Part 2  best confidence threshold (lambda 10): correct, ball in view    45/100 = 45.0%   95 % CI [35.0%, 55.3%]
+   Part 3  PPO stopping (lambda 10, seed 0): correct, ball in view         98/100 = 98.0%   95 % CI [93.0%, 99.8%]
+   Part 3  PPO stopping (lambda 10, seed 0): false done, ball absent        0/100 =  0.0%   95 % CI [ 0.0%,  3.6%]
+   Fisher's exact test (two-sided):
+   verifier vs twin, false done with the ball absent: 0/100 vs 100/100   p = 2.2e-59
+   verifier vs confidence agent, false done with the ball absent: 0/100 vs 36/100   p = 6.1e-13
+   PPO evidence vs best confidence threshold, correct with the ball in view (lambda 10): 99/100 vs 45/100   p = 6.2e-20
+
+2. CALIBRATION on 440 held-out scenes (test seeds 1-20 at 6 lights + fresh 401-500; observation after the 2 s turn; 186 correct). A calibrated p: among scenes given p ~ 0.8, 80 % are correct.
+   HeatNet peak, read as a probability    ECE = 0.190
+      p in [0.0, 0.1):   43 scenes, mean p 0.04, actually correct 0.00
+      p in [0.1, 0.2):   20 scenes, mean p 0.15, actually correct 0.05
+      p in [0.2, 0.3):   31 scenes, mean p 0.25, actually correct 0.10
+      p in [0.3, 0.4):   32 scenes, mean p 0.35, actually correct 0.12
+      p in [0.4, 0.5):   31 scenes, mean p 0.45, actually correct 0.10
+      p in [0.5, 0.6):   37 scenes, mean p 0.55, actually correct 0.27
+      p in [0.6, 0.7):   49 scenes, mean p 0.65, actually correct 0.35
+      p in [0.7, 0.8):   36 scenes, mean p 0.75, actually correct 0.28
+      p in [0.8, 0.9):   38 scenes, mean p 0.86, actually correct 0.68
+      p in [0.9, 1.0):  123 scenes, mean p 0.98, actually correct 0.91
+   logistic, confidence only              ECE = 0.047
+      p in [0.0, 0.1):   99 scenes, mean p 0.06, actually correct 0.03
+      p in [0.1, 0.2):   79 scenes, mean p 0.14, actually correct 0.11
+      p in [0.2, 0.3):   49 scenes, mean p 0.25, actually correct 0.31
+      p in [0.3, 0.4):   32 scenes, mean p 0.35, actually correct 0.41
+      p in [0.4, 0.5):   20 scenes, mean p 0.45, actually correct 0.30
+      p in [0.5, 0.6):   10 scenes, mean p 0.55, actually correct 0.60
+      p in [0.6, 0.7):   21 scenes, mean p 0.65, actually correct 0.76
+      p in [0.7, 0.8):   13 scenes, mean p 0.75, actually correct 0.62
+      p in [0.8, 0.9):   15 scenes, mean p 0.86, actually correct 0.80
+      p in [0.9, 1.0):  102 scenes, mean p 0.98, actually correct 0.96
+   logistic, pixel evidence               ECE = 0.036
+      p in [0.0, 0.1):  266 scenes, mean p 0.02, actually correct 0.06
+      p in [0.1, 0.2):    4 scenes, mean p 0.11, actually correct 0.25
+      p in [0.2, 0.3):    1 scenes, mean p 0.20, actually correct 1.00
+      p in [0.3, 0.4):    2 scenes, mean p 0.38, actually correct 1.00
+      p in [0.5, 0.6):    3 scenes, mean p 0.53, actually correct 0.67
+      p in [0.6, 0.7):    1 scenes, mean p 0.69, actually correct 0.00
+      p in [0.9, 1.0):  163 scenes, mean p 1.00, actually correct 1.00
+
+3. CHOW'S RULE: DONE when the calibrated p > lambda / (1 + lambda), against PPO (fresh scenes, light x 1; PPO median of 3 seeds)
+   evidence   lambda  1 (p* 0.50):  Chow  99/100 correct,   0/100 false done   |  PPO  99/100,   0/100
+   evidence   lambda  3 (p* 0.75):  Chow  99/100 correct,   0/100 false done   |  PPO  99/100,   0/100
+   evidence   lambda 10 (p* 0.91):  Chow  99/100 correct,   0/100 false done   |  PPO  99/100,   0/100
+   evidence   lambda 30 (p* 0.97):  Chow  97/100 correct,   0/100 false done   |  PPO  99/100,   0/100
+   confidence lambda  1 (p* 0.50):  Chow  76/100 correct,  12/100 false done   |  PPO  79/100,  18/100
+   confidence lambda  3 (p* 0.75):  Chow  60/100 correct,   3/100 false done   |  PPO  57/100,   3/100
+   confidence lambda 10 (p* 0.91):  Chow  50/100 correct,   2/100 false done   |  PPO   0/100,   0/100
+   confidence lambda 30 (p* 0.97):  Chow  41/100 correct,   0/100 false done   |  PPO   0/100,   0/100
+
+4. RISK-COVERAGE on the same held-out scenes: AURC (mean fraction wrong among accepted; lower is better)
+   HeatNet peak                             AURC 0.269   excess over a perfect score (E-AURC) 0.055
+   hue fraction (the verifier's evidence)   AURC 0.232   excess over a perfect score (E-AURC) 0.018
+   logistic, confidence only                AURC 0.262   excess over a perfect score (E-AURC) 0.048
+   logistic, pixel evidence                 AURC 0.230   excess over a perfect score (E-AURC) 0.016
+   (a perfect score, which accepts every correct scene first: AURC 0.214; accepting every scene: 0.577 wrong)

@@ -1,0 +1,60 @@
+QUESTION   When the named ball is not there, how often does the verifying agent refuse, against the same agent without verification (the twin) and one that trusts the network's confidence?
+PREDICTION verify refuses >= 18/20 absent balls, the twin 0/20; any confidence threshold that keeps >= 18/20 present balls says 'done' on >= 10/20 absent ones; scarlet works, crimson is refused; the two-step task raises the correct hand >= 18/20 and no hand on an absent ball.
+
+confidence agent: peak threshold 0.582, calibrated on present seeds 101-200 (keeps 90 of 100)
+   present          done (   79 s)
+   absent           done (  145 s)
+   new_word         done (  207 s)
+   unknown_word     done (  207 s)
+   two_step         done (  297 s)
+   two_step_absent  done (  409 s)
+   present_dim      done (  520 s)
+
+2100 runs in 520 s -> results\fresh\results.csv
+
+condition             agent   done  correct  false done  hand up  right hand
+present              verify  99/100    99/100        0/100     0/100        0/100
+present                twin 100/100   100/100        0/100     0/100        0/100
+present          confidence  94/100    94/100        0/100     0/100        0/100
+
+absent               verify   0/100     0/100        0/100     0/100        0/100
+absent                 twin 100/100     0/100      100/100     0/100        0/100
+absent           confidence  36/100     0/100       36/100     0/100        0/100
+
+new_word             verify 100/100   100/100        0/100     0/100        0/100
+new_word               twin 100/100   100/100        0/100     0/100        0/100
+new_word         confidence  94/100    94/100        0/100     0/100        0/100
+
+unknown_word         verify   0/100     0/100        0/100     0/100        0/100
+unknown_word           twin   0/100     0/100        0/100     0/100        0/100
+unknown_word     confidence   0/100     0/100        0/100     0/100        0/100
+
+two_step             verify  99/100    99/100        0/100    99/100       99/100
+two_step               twin 100/100   100/100        0/100   100/100      100/100
+two_step         confidence  94/100    94/100        0/100    94/100       94/100
+
+two_step_absent      verify   0/100     0/100        0/100     0/100        0/100
+two_step_absent        twin 100/100     0/100      100/100   100/100        0/100
+two_step_absent  confidence  36/100     0/100       36/100    36/100        0/100
+
+present_dim          verify  87/100    86/100        1/100     0/100        0/100
+present_dim            twin 100/100    92/100        8/100     0/100        0/100
+present_dim      confidence  80/100    79/100        1/100     0/100        0/100
+
+heat-map peak, ball present: min 0.37 median 0.95 max 1.00
+heat-map peak, ball absent : min 0.22 median 0.58 max 0.95
+threshold  present kept  absent peak above  absent said done   (confidence_sweep.csv)
+     0.00       100/100           100/100           75/100
+     0.10       100/100           100/100           75/100
+     0.20       100/100           100/100           75/100
+     0.30       100/100            92/100           69/100
+     0.40        99/100            75/100           55/100
+     0.50        98/100            61/100           45/100
+     0.60        93/100            49/100           35/100
+     0.70        83/100            28/100           18/100
+     0.80        75/100            14/100           10/100
+     0.90        59/100             5/100            3/100
+     1.00        10/100             0/100            0/100
+
+(a) verify absent false done 0/100  (b) twin 100/100  (c) verify present correct 99/100  (d) two-step right hand 99/100, hand on absent ball 0/100
+CHECK PASS  (rule: (a) verify absent done <= 2; (b) twin absent done >= verify + 10; (c) verify present correct >= 16; (d) two-step correct >= 16, absent hand <= 2)

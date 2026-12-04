@@ -1,0 +1,13 @@
+part,what,k,n,rate,ci95_low,ci95_high
+Part 1,"verifier: false done, ball absent",0,100,0.0,0.0,0.036
+Part 1,"twin: false done, ball absent",100,100,1.0,0.964,1.0
+Part 1,"confidence agent: false done, ball absent",36,100,0.36,0.266,0.462
+Part 1,verifier: hand raised for a missing ball,0,100,0.0,0.0,0.036
+Part 1,twin: hand raised for a missing ball,100,100,1.0,0.964,1.0
+Part 1,"verifier: correct, ball in view",99,100,0.99,0.946,1.0
+Part 1,"verifier: false done, dim light",1,100,0.01,0.0,0.054
+Part 2,"PPO evidence (lambda 10, seed 0): correct, ball in view",99,100,0.99,0.946,1.0
+Part 2,"PPO evidence (lambda 10, seed 0): false done, ball absent",0,100,0.0,0.0,0.036
+Part 2,"best confidence threshold (lambda 10): correct, ball in view",45,100,0.45,0.35,0.553
+Part 3,"PPO stopping (lambda 10, seed 0): correct, ball in view",98,100,0.98,0.93,0.998
+Part 3,"PPO stopping (lambda 10, seed 0): false done, ball absent",0,100,0.0,0.0,0.036

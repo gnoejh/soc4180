@@ -1,0 +1,11 @@
+LIVE: policy ('evidence', 10, 0) in MuJoCo, Part 1's conditions, seeds 1-20 -> rl_live.csv
+condition          done  correct  false done  hand up  right hand  looks
+present           19/20    19/20        0/20     0/20        0/20      0
+absent             0/20     0/20        0/20     0/20        0/20      0
+new_word          20/20    20/20        0/20     0/20        0/20      0
+unknown_word       0/20     0/20        0/20     0/20        0/20      0
+two_step          19/20    19/20        0/20    19/20       19/20      0
+two_step_absent    0/20     0/20        0/20     0/20        0/20      0
+present_dim       17/20    17/20        0/20     0/20        0/20      0
+
+(d) live agrees with the cache (decision and looks) on 40/40 present + absent scenes: PASS

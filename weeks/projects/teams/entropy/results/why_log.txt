@@ -1,0 +1,18 @@
+H1: the same final pictures read by both colour tests (20 scenes each)
+condition     RGB test done  hue test done   (present: should be done; absent: must NOT be)
+present               19/20          19/20
+absent                 0/20           0/20
+present_dim            0/20          18/20
+
+H1, per colour (present + present_dim, 10 scenes each): RGB test vs hue test done
+   red     RGB  5/10   hue 10/10
+   green   RGB  4/10   hue  8/10
+   blue    RGB  5/10   hue 10/10
+   yellow  RGB  5/10   hue  9/10
+
+H2: the heat-map peak, ball absent (20 scenes)
+   peak_first_picture   min 0.45  median 0.79  max 1.00  >= 0.9: 6/20
+   peak_after_turn      min 0.21  median 0.60  max 0.94  >= 0.9: 4/20
+   present, first picture min 0.50  median 0.99  max 1.00
+
+-> C:\Users\User\soc4180\weeks\projects\teams\p12-words-to-actions\why.csv

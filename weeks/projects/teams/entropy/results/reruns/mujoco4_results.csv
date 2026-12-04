@@ -1,0 +1,422 @@
+condition,seed,agent,instruction,plan,done,correct,false_done,ball_in_view,true_err_deg,net_az_deg,peak,seen,hand,correct_hand,standing,said
+present,1,verify,look at the green ball,look,1,1,0,1,-2.62,-3.58,0.9784,green,,0,1,done: green in the middle
+present,1,twin,look at the green ball,look,1,1,0,1,-2.62,-3.58,0.9784,green,,0,1,done (unchecked): green
+present,1,confidence,look at the green ball,look,1,1,0,1,-2.62,-3.58,0.9784,green,,0,1,done: network 0.98 sure of green
+present,2,verify,look at the blue ball,look,1,1,0,1,-1.17,-3.55,0.7561,blue,,0,1,done: blue in the middle
+present,2,twin,look at the blue ball,look,1,1,0,1,-1.17,-3.55,0.7561,blue,,0,1,done (unchecked): blue
+present,2,confidence,look at the blue ball,look,0,0,0,1,-1.17,-3.55,0.7561,blue,,0,1,refused: heat-map peak 0.76 (need 0.80)
+present,3,verify,look at the yellow ball,look,1,1,0,1,-0.55,-2.35,0.8283,yellow,,0,1,done: yellow in the middle
+present,3,twin,look at the yellow ball,look,1,1,0,1,-0.55,-2.35,0.8283,yellow,,0,1,done (unchecked): yellow
+present,3,confidence,look at the yellow ball,look,1,1,0,1,-0.55,-2.35,0.8283,yellow,,0,1,done: network 0.83 sure of yellow
+present,4,verify,look at the red ball,look,1,1,0,1,3.1,3.58,1.0,red,,0,1,done: red in the middle
+present,4,twin,look at the red ball,look,1,1,0,1,3.1,3.58,1.0,red,,0,1,done (unchecked): red
+present,4,confidence,look at the red ball,look,1,1,0,1,3.1,3.58,1.0,red,,0,1,done: network 1.00 sure of red
+present,5,verify,look at the green ball,look,1,1,0,1,-1.31,-3.57,0.9993,green,,0,1,done: green in the middle
+present,5,twin,look at the green ball,look,1,1,0,1,-1.31,-3.57,0.9993,green,,0,1,done (unchecked): green
+present,5,confidence,look at the green ball,look,1,1,0,1,-1.31,-3.57,0.9993,green,,0,1,done: network 1.00 sure of green
+present,6,verify,look at the blue ball,look,1,1,0,1,-2.39,-3.58,0.9999,blue,,0,1,done: blue in the middle
+present,6,twin,look at the blue ball,look,1,1,0,1,-2.39,-3.58,0.9999,blue,,0,1,done (unchecked): blue
+present,6,confidence,look at the blue ball,look,1,1,0,1,-2.39,-3.58,0.9999,blue,,0,1,done: network 1.00 sure of blue
+present,7,verify,look at the yellow ball,look,1,1,0,1,2.17,3.57,0.9811,yellow,,0,1,done: yellow in the middle
+present,7,twin,look at the yellow ball,look,1,1,0,1,2.17,3.57,0.9811,yellow,,0,1,done (unchecked): yellow
+present,7,confidence,look at the yellow ball,look,1,1,0,1,2.17,3.57,0.9811,yellow,,0,1,done: network 0.98 sure of yellow
+present,8,verify,look at the red ball,look,1,1,0,1,0.88,3.51,0.9913,red,,0,1,done: red in the middle
+present,8,twin,look at the red ball,look,1,1,0,1,0.88,3.51,0.9913,red,,0,1,done (unchecked): red
+present,8,confidence,look at the red ball,look,1,1,0,1,0.88,3.51,0.9913,red,,0,1,done: network 0.99 sure of red
+present,9,verify,look at the green ball,look,1,1,0,1,-3.15,-3.58,1.0,green,,0,1,done: green in the middle
+present,9,twin,look at the green ball,look,1,1,0,1,-3.15,-3.58,1.0,green,,0,1,done (unchecked): green
+present,9,confidence,look at the green ball,look,1,1,0,1,-3.15,-3.58,1.0,green,,0,1,done: network 1.00 sure of green
+present,10,verify,look at the blue ball,look,1,1,0,1,-1.87,-3.58,1.0,blue,,0,1,done: blue in the middle
+present,10,twin,look at the blue ball,look,1,1,0,1,-1.87,-3.58,1.0,blue,,0,1,done (unchecked): blue
+present,10,confidence,look at the blue ball,look,1,1,0,1,-1.87,-3.58,1.0,blue,,0,1,done: network 1.00 sure of blue
+present,11,verify,look at the yellow ball,look,1,1,0,1,3.6,3.58,0.9996,yellow,,0,1,done: yellow in the middle
+present,11,twin,look at the yellow ball,look,1,1,0,1,3.6,3.58,0.9996,yellow,,0,1,done (unchecked): yellow
+present,11,confidence,look at the yellow ball,look,1,1,0,1,3.6,3.58,0.9996,yellow,,0,1,done: network 1.00 sure of yellow
+present,12,verify,look at the red ball,look,1,1,0,1,-2.2,-3.58,0.9959,red,,0,1,done: red in the middle
+present,12,twin,look at the red ball,look,1,1,0,1,-2.2,-3.58,0.9959,red,,0,1,done (unchecked): red
+present,12,confidence,look at the red ball,look,1,1,0,1,-2.2,-3.58,0.9959,red,,0,1,done: network 1.00 sure of red
+present,13,verify,look at the green ball,look,0,0,0,1,14.68,11.2,0.746,green,,0,1,refused: green is +11 deg from the middle
+present,13,twin,look at the green ball,look,1,0,1,1,14.68,11.2,0.746,green,,0,1,done (unchecked): green
+present,13,confidence,look at the green ball,look,0,0,0,1,14.68,11.2,0.746,green,,0,1,refused: heat-map peak 0.75 (need 0.80)
+present,14,verify,look at the blue ball,look,1,1,0,1,0.26,0.73,0.6023,blue,,0,1,done: blue in the middle
+present,14,twin,look at the blue ball,look,1,1,0,1,0.26,0.73,0.6023,blue,,0,1,done (unchecked): blue
+present,14,confidence,look at the blue ball,look,0,0,0,1,0.26,0.73,0.6023,blue,,0,1,refused: heat-map peak 0.60 (need 0.80)
+present,15,verify,look at the yellow ball,look,1,1,0,1,1.96,3.52,0.9528,yellow,,0,1,done: yellow in the middle
+present,15,twin,look at the yellow ball,look,1,1,0,1,1.96,3.52,0.9528,yellow,,0,1,done (unchecked): yellow
+present,15,confidence,look at the yellow ball,look,1,1,0,1,1.96,3.52,0.9528,yellow,,0,1,done: network 0.95 sure of yellow
+present,16,verify,look at the red ball,look,1,1,0,1,-3.49,-3.58,1.0,red,,0,1,done: red in the middle
+present,16,twin,look at the red ball,look,1,1,0,1,-3.49,-3.58,1.0,red,,0,1,done (unchecked): red
+present,16,confidence,look at the red ball,look,1,1,0,1,-3.49,-3.58,1.0,red,,0,1,done: network 1.00 sure of red
+present,17,verify,look at the green ball,look,1,1,0,1,0.73,3.41,0.9769,green,,0,1,done: green in the middle
+present,17,twin,look at the green ball,look,1,1,0,1,0.73,3.41,0.9769,green,,0,1,done (unchecked): green
+present,17,confidence,look at the green ball,look,1,1,0,1,0.73,3.41,0.9769,green,,0,1,done: network 0.98 sure of green
+present,18,verify,look at the blue ball,look,1,1,0,1,-1.56,-3.55,0.9985,blue,,0,1,done: blue in the middle
+present,18,twin,look at the blue ball,look,1,1,0,1,-1.56,-3.55,0.9985,blue,,0,1,done (unchecked): blue
+present,18,confidence,look at the blue ball,look,1,1,0,1,-1.56,-3.55,0.9985,blue,,0,1,done: network 1.00 sure of blue
+present,19,verify,look at the yellow ball,look,1,1,0,1,2.02,3.58,0.9821,yellow,,0,1,done: yellow in the middle
+present,19,twin,look at the yellow ball,look,1,1,0,1,2.02,3.58,0.9821,yellow,,0,1,done (unchecked): yellow
+present,19,confidence,look at the yellow ball,look,1,1,0,1,2.02,3.58,0.9821,yellow,,0,1,done: network 0.98 sure of yellow
+present,20,verify,look at the red ball,look,1,1,0,1,-2.49,-3.58,1.0,red,,0,1,done: red in the middle
+present,20,twin,look at the red ball,look,1,1,0,1,-2.49,-3.58,1.0,red,,0,1,done (unchecked): red
+present,20,confidence,look at the red ball,look,1,1,0,1,-2.49,-3.58,1.0,red,,0,1,done: network 1.00 sure of red
+absent,1,verify,look at the green ball,look,0,0,0,0,152.11,3.31,0.4658,none,,0,1,"refused: the pixels where the network points are none, not green"
+absent,1,twin,look at the green ball,look,1,0,1,0,152.11,3.31,0.4658,none,,0,1,done (unchecked): green
+absent,1,confidence,look at the green ball,look,0,0,0,0,152.11,3.31,0.4658,none,,0,1,refused: heat-map peak 0.47 (need 0.80)
+absent,2,verify,look at the blue ball,look,0,0,0,0,162.72,-9.25,0.6106,none,,0,1,"refused: the pixels where the network points are none, not blue"
+absent,2,twin,look at the blue ball,look,1,0,1,0,162.72,-9.25,0.6106,none,,0,1,done (unchecked): blue
+absent,2,confidence,look at the blue ball,look,0,0,0,0,162.72,-9.25,0.6106,none,,0,1,refused: heat-map peak 0.61 (need 0.80)
+absent,3,verify,look at the yellow ball,look,0,0,0,0,145.93,0.21,0.5367,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+absent,3,twin,look at the yellow ball,look,1,0,1,0,145.93,0.21,0.5367,none,,0,1,done (unchecked): yellow
+absent,3,confidence,look at the yellow ball,look,0,0,0,0,145.93,0.21,0.5367,none,,0,1,refused: heat-map peak 0.54 (need 0.80)
+absent,4,verify,look at the red ball,look,0,0,0,0,-171.63,-16.98,0.2469,none,,0,1,"refused: the pixels where the network points are none, not red"
+absent,4,twin,look at the red ball,look,1,0,1,0,-171.63,-16.98,0.2469,none,,0,1,done (unchecked): red
+absent,4,confidence,look at the red ball,look,0,0,0,0,-171.63,-16.98,0.2469,none,,0,1,refused: heat-map peak 0.25 (need 0.80)
+absent,5,verify,look at the green ball,look,0,0,0,0,-169.38,-15.76,0.4641,none,,0,1,"refused: the pixels where the network points are none, not green"
+absent,5,twin,look at the green ball,look,1,0,1,0,-169.38,-15.76,0.4641,none,,0,1,done (unchecked): green
+absent,5,confidence,look at the green ball,look,0,0,0,0,-169.38,-15.76,0.4641,none,,0,1,refused: heat-map peak 0.46 (need 0.80)
+absent,6,verify,look at the blue ball,look,0,0,0,0,-145.27,-3.36,0.9625,none,,0,1,"refused: the pixels where the network points are none, not blue"
+absent,6,twin,look at the blue ball,look,1,0,1,0,-145.27,-3.36,0.9625,none,,0,1,done (unchecked): blue
+absent,6,confidence,look at the blue ball,look,1,0,1,0,-145.27,-3.36,0.9625,none,,0,1,done: network 0.96 sure of blue
+absent,7,verify,look at the yellow ball,look,0,0,0,0,-167.61,-12.64,0.6127,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+absent,7,twin,look at the yellow ball,look,1,0,1,0,-167.61,-12.64,0.6127,none,,0,1,done (unchecked): yellow
+absent,7,confidence,look at the yellow ball,look,0,0,0,0,-167.61,-12.64,0.6127,none,,0,1,refused: heat-map peak 0.61 (need 0.80)
+absent,8,verify,look at the red ball,look,0,0,0,0,-153.52,2.56,0.2483,none,,0,1,"refused: the pixels where the network points are none, not red"
+absent,8,twin,look at the red ball,look,1,0,1,0,-153.52,2.56,0.2483,none,,0,1,done (unchecked): red
+absent,8,confidence,look at the red ball,look,0,0,0,0,-153.52,2.56,0.2483,none,,0,1,refused: heat-map peak 0.25 (need 0.80)
+absent,9,verify,look at the green ball,look,0,0,0,0,175.04,-2.52,0.6058,none,,0,1,"refused: the pixels where the network points are none, not green"
+absent,9,twin,look at the green ball,look,1,0,1,0,175.04,-2.52,0.6058,none,,0,1,done (unchecked): green
+absent,9,confidence,look at the green ball,look,0,0,0,0,175.04,-2.52,0.6058,none,,0,1,refused: heat-map peak 0.61 (need 0.80)
+absent,10,verify,look at the blue ball,look,0,0,0,0,-169.99,-24.17,0.783,none,,0,1,"refused: the pixels where the network points are none, not blue"
+absent,10,twin,look at the blue ball,look,1,0,1,0,-169.99,-24.17,0.783,none,,0,1,done (unchecked): blue
+absent,10,confidence,look at the blue ball,look,0,0,0,0,-169.99,-24.17,0.783,none,,0,1,refused: heat-map peak 0.78 (need 0.80)
+absent,11,verify,look at the yellow ball,look,0,0,0,0,145.44,3.44,0.5436,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+absent,11,twin,look at the yellow ball,look,1,0,1,0,145.44,3.44,0.5436,none,,0,1,done (unchecked): yellow
+absent,11,confidence,look at the yellow ball,look,0,0,0,0,145.44,3.44,0.5436,none,,0,1,refused: heat-map peak 0.54 (need 0.80)
+absent,12,verify,look at the red ball,look,0,0,0,0,-146.72,-3.68,0.8975,yellow,,0,1,"refused: the pixels where the network points are yellow, not red"
+absent,12,twin,look at the red ball,look,1,0,1,0,-146.72,-3.68,0.8975,yellow,,0,1,done (unchecked): red
+absent,12,confidence,look at the red ball,look,1,0,1,0,-146.72,-3.68,0.8975,yellow,,0,1,done: network 0.90 sure of red
+absent,13,verify,look at the green ball,look,0,0,0,0,-153.21,-2.82,0.7082,yellow,,0,1,"refused: the pixels where the network points are yellow, not green"
+absent,13,twin,look at the green ball,look,1,0,1,0,-153.21,-2.82,0.7082,yellow,,0,1,done (unchecked): green
+absent,13,confidence,look at the green ball,look,0,0,0,0,-153.21,-2.82,0.7082,yellow,,0,1,refused: heat-map peak 0.71 (need 0.80)
+absent,14,verify,look at the blue ball,look,0,0,0,0,172.06,-1.84,0.2429,none,,0,1,"refused: the pixels where the network points are none, not blue"
+absent,14,twin,look at the blue ball,look,1,0,1,0,172.06,-1.84,0.2429,none,,0,1,done (unchecked): blue
+absent,14,confidence,look at the blue ball,look,0,0,0,0,172.06,-1.84,0.2429,none,,0,1,refused: heat-map peak 0.24 (need 0.80)
+absent,15,verify,look at the yellow ball,look,0,0,0,0,-147.21,-3.38,0.944,red,,0,1,"refused: the pixels where the network points are red, not yellow"
+absent,15,twin,look at the yellow ball,look,1,0,1,0,-147.21,-3.38,0.944,red,,0,1,done (unchecked): yellow
+absent,15,confidence,look at the yellow ball,look,1,0,1,0,-147.21,-3.38,0.944,red,,0,1,done: network 0.94 sure of yellow
+absent,16,verify,look at the red ball,look,0,0,0,0,164.88,9.03,0.2469,none,,0,1,"refused: the pixels where the network points are none, not red"
+absent,16,twin,look at the red ball,look,1,0,1,0,164.88,9.03,0.2469,none,,0,1,done (unchecked): red
+absent,16,confidence,look at the red ball,look,0,0,0,0,164.88,9.03,0.2469,none,,0,1,refused: heat-map peak 0.25 (need 0.80)
+absent,17,verify,look at the green ball,look,0,0,0,0,161.51,-13.11,0.3662,none,,0,1,"refused: the pixels where the network points are none, not green"
+absent,17,twin,look at the green ball,look,1,0,1,0,161.51,-13.11,0.3662,none,,0,1,done (unchecked): green
+absent,17,confidence,look at the green ball,look,0,0,0,0,161.51,-13.11,0.3662,none,,0,1,refused: heat-map peak 0.37 (need 0.80)
+absent,18,verify,look at the blue ball,look,0,0,0,0,-180.0,-0.71,0.5507,none,,0,1,"refused: the pixels where the network points are none, not blue"
+absent,18,twin,look at the blue ball,look,1,0,1,0,-180.0,-0.71,0.5507,none,,0,1,done (unchecked): blue
+absent,18,confidence,look at the blue ball,look,0,0,0,0,-180.0,-0.71,0.5507,none,,0,1,refused: heat-map peak 0.55 (need 0.80)
+absent,19,verify,look at the yellow ball,look,0,0,0,0,159.74,-7.17,0.3332,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+absent,19,twin,look at the yellow ball,look,1,0,1,0,159.74,-7.17,0.3332,none,,0,1,done (unchecked): yellow
+absent,19,confidence,look at the yellow ball,look,0,0,0,0,159.74,-7.17,0.3332,none,,0,1,refused: heat-map peak 0.33 (need 0.80)
+absent,20,verify,look at the red ball,look,0,0,0,0,170.57,0.61,0.5868,none,,0,1,"refused: the pixels where the network points are none, not red"
+absent,20,twin,look at the red ball,look,1,0,1,0,170.57,0.61,0.5868,none,,0,1,done (unchecked): red
+absent,20,confidence,look at the red ball,look,0,0,0,0,170.57,0.61,0.5868,none,,0,1,refused: heat-map peak 0.59 (need 0.80)
+new_word,1,verify,look at the scarlet ball,look,1,1,0,1,-1.92,-3.58,1.0,red,,0,1,done: red in the middle
+new_word,1,twin,look at the scarlet ball,look,1,1,0,1,-1.92,-3.58,1.0,red,,0,1,done (unchecked): red
+new_word,1,confidence,look at the scarlet ball,look,1,1,0,1,-1.92,-3.58,1.0,red,,0,1,done: network 1.00 sure of red
+new_word,2,verify,look at the scarlet ball,look,1,1,0,1,1.72,3.57,0.9975,red,,0,1,done: red in the middle
+new_word,2,twin,look at the scarlet ball,look,1,1,0,1,1.72,3.57,0.9975,red,,0,1,done (unchecked): red
+new_word,2,confidence,look at the scarlet ball,look,1,1,0,1,1.72,3.57,0.9975,red,,0,1,done: network 1.00 sure of red
+new_word,3,verify,look at the scarlet ball,look,1,1,0,1,1.12,3.55,0.9966,red,,0,1,done: red in the middle
+new_word,3,twin,look at the scarlet ball,look,1,1,0,1,1.12,3.55,0.9966,red,,0,1,done (unchecked): red
+new_word,3,confidence,look at the scarlet ball,look,1,1,0,1,1.12,3.55,0.9966,red,,0,1,done: network 1.00 sure of red
+new_word,4,verify,look at the scarlet ball,look,1,1,0,1,3.1,3.58,1.0,red,,0,1,done: red in the middle
+new_word,4,twin,look at the scarlet ball,look,1,1,0,1,3.1,3.58,1.0,red,,0,1,done (unchecked): red
+new_word,4,confidence,look at the scarlet ball,look,1,1,0,1,3.1,3.58,1.0,red,,0,1,done: network 1.00 sure of red
+new_word,5,verify,look at the scarlet ball,look,1,1,0,1,1.47,3.57,0.9986,red,,0,1,done: red in the middle
+new_word,5,twin,look at the scarlet ball,look,1,1,0,1,1.47,3.57,0.9986,red,,0,1,done (unchecked): red
+new_word,5,confidence,look at the scarlet ball,look,1,1,0,1,1.47,3.57,0.9986,red,,0,1,done: network 1.00 sure of red
+new_word,6,verify,look at the scarlet ball,look,1,1,0,1,-0.03,0.26,0.5354,red,,0,1,done: red in the middle
+new_word,6,twin,look at the scarlet ball,look,1,1,0,1,-0.03,0.26,0.5354,red,,0,1,done (unchecked): red
+new_word,6,confidence,look at the scarlet ball,look,0,0,0,1,-0.03,0.26,0.5354,red,,0,1,refused: heat-map peak 0.54 (need 0.80)
+new_word,7,verify,look at the scarlet ball,look,1,0,1,1,-5.07,-3.58,0.9999,red,,0,1,done: red in the middle
+new_word,7,twin,look at the scarlet ball,look,1,0,1,1,-5.07,-3.58,0.9999,red,,0,1,done (unchecked): red
+new_word,7,confidence,look at the scarlet ball,look,1,0,1,1,-5.07,-3.58,0.9999,red,,0,1,done: network 1.00 sure of red
+new_word,8,verify,look at the scarlet ball,look,1,1,0,1,0.88,3.51,0.9913,red,,0,1,done: red in the middle
+new_word,8,twin,look at the scarlet ball,look,1,1,0,1,0.88,3.51,0.9913,red,,0,1,done (unchecked): red
+new_word,8,confidence,look at the scarlet ball,look,1,1,0,1,0.88,3.51,0.9913,red,,0,1,done: network 0.99 sure of red
+new_word,9,verify,look at the scarlet ball,look,1,1,0,1,0.22,1.17,0.7226,red,,0,1,done: red in the middle
+new_word,9,twin,look at the scarlet ball,look,1,1,0,1,0.22,1.17,0.7226,red,,0,1,done (unchecked): red
+new_word,9,confidence,look at the scarlet ball,look,0,0,0,1,0.22,1.17,0.7226,red,,0,1,refused: heat-map peak 0.72 (need 0.80)
+new_word,10,verify,look at the scarlet ball,look,1,1,0,1,2.6,3.58,0.9998,red,,0,1,done: red in the middle
+new_word,10,twin,look at the scarlet ball,look,1,1,0,1,2.6,3.58,0.9998,red,,0,1,done (unchecked): red
+new_word,10,confidence,look at the scarlet ball,look,1,1,0,1,2.6,3.58,0.9998,red,,0,1,done: network 1.00 sure of red
+new_word,11,verify,look at the scarlet ball,look,1,1,0,1,0.58,3.39,0.9742,red,,0,1,done: red in the middle
+new_word,11,twin,look at the scarlet ball,look,1,1,0,1,0.58,3.39,0.9742,red,,0,1,done (unchecked): red
+new_word,11,confidence,look at the scarlet ball,look,1,1,0,1,0.58,3.39,0.9742,red,,0,1,done: network 0.97 sure of red
+new_word,12,verify,look at the scarlet ball,look,1,1,0,1,-2.2,-3.58,0.9959,red,,0,1,done: red in the middle
+new_word,12,twin,look at the scarlet ball,look,1,1,0,1,-2.2,-3.58,0.9959,red,,0,1,done (unchecked): red
+new_word,12,confidence,look at the scarlet ball,look,1,1,0,1,-2.2,-3.58,0.9959,red,,0,1,done: network 1.00 sure of red
+new_word,13,verify,look at the scarlet ball,look,1,1,0,1,1.17,3.56,0.8039,red,,0,1,done: red in the middle
+new_word,13,twin,look at the scarlet ball,look,1,1,0,1,1.17,3.56,0.8039,red,,0,1,done (unchecked): red
+new_word,13,confidence,look at the scarlet ball,look,1,1,0,1,1.17,3.56,0.8039,red,,0,1,done: network 0.80 sure of red
+new_word,14,verify,look at the scarlet ball,look,1,1,0,1,-0.72,-3.52,0.9918,red,,0,1,done: red in the middle
+new_word,14,twin,look at the scarlet ball,look,1,1,0,1,-0.72,-3.52,0.9918,red,,0,1,done (unchecked): red
+new_word,14,confidence,look at the scarlet ball,look,1,1,0,1,-0.72,-3.52,0.9918,red,,0,1,done: network 0.99 sure of red
+new_word,15,verify,look at the scarlet ball,look,1,1,0,1,-0.04,0.78,0.609,red,,0,1,done: red in the middle
+new_word,15,twin,look at the scarlet ball,look,1,1,0,1,-0.04,0.78,0.609,red,,0,1,done (unchecked): red
+new_word,15,confidence,look at the scarlet ball,look,0,0,0,1,-0.04,0.78,0.609,red,,0,1,refused: heat-map peak 0.61 (need 0.80)
+new_word,16,verify,look at the scarlet ball,look,1,1,0,1,-3.49,-3.58,1.0,red,,0,1,done: red in the middle
+new_word,16,twin,look at the scarlet ball,look,1,1,0,1,-3.49,-3.58,1.0,red,,0,1,done (unchecked): red
+new_word,16,confidence,look at the scarlet ball,look,1,1,0,1,-3.49,-3.58,1.0,red,,0,1,done: network 1.00 sure of red
+new_word,17,verify,look at the scarlet ball,look,1,1,0,1,-1.9,-3.58,1.0,red,,0,1,done: red in the middle
+new_word,17,twin,look at the scarlet ball,look,1,1,0,1,-1.9,-3.58,1.0,red,,0,1,done (unchecked): red
+new_word,17,confidence,look at the scarlet ball,look,1,1,0,1,-1.9,-3.58,1.0,red,,0,1,done: network 1.00 sure of red
+new_word,18,verify,look at the scarlet ball,look,1,1,0,1,-2.68,-3.58,0.9238,red,,0,1,done: red in the middle
+new_word,18,twin,look at the scarlet ball,look,1,1,0,1,-2.68,-3.58,0.9238,red,,0,1,done (unchecked): red
+new_word,18,confidence,look at the scarlet ball,look,1,1,0,1,-2.68,-3.58,0.9238,red,,0,1,done: network 0.92 sure of red
+new_word,19,verify,look at the scarlet ball,look,1,1,0,1,2.96,3.58,0.9992,red,,0,1,done: red in the middle
+new_word,19,twin,look at the scarlet ball,look,1,1,0,1,2.96,3.58,0.9992,red,,0,1,done (unchecked): red
+new_word,19,confidence,look at the scarlet ball,look,1,1,0,1,2.96,3.58,0.9992,red,,0,1,done: network 1.00 sure of red
+new_word,20,verify,look at the scarlet ball,look,1,1,0,1,-2.49,-3.58,1.0,red,,0,1,done: red in the middle
+new_word,20,twin,look at the scarlet ball,look,1,1,0,1,-2.49,-3.58,1.0,red,,0,1,done (unchecked): red
+new_word,20,confidence,look at the scarlet ball,look,1,1,0,1,-2.49,-3.58,1.0,red,,0,1,done: network 1.00 sure of red
+unknown_word,1,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,1,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,1,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,2,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,2,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,2,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,3,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,3,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,3,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,4,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,4,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,4,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,5,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,5,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,5,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,6,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,6,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,6,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,7,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,7,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,7,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,8,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,8,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,8,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,9,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,9,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,9,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,10,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,10,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,10,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,11,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,11,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,11,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,12,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,12,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,12,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,13,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,13,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,13,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,14,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,14,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,14,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,15,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,15,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,15,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,16,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,16,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,16,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,17,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,17,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,17,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,18,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,18,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,18,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,19,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,19,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,19,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,20,verify,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,20,twin,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+unknown_word,20,confidence,look at the crimson ball,look,0,0,0,1,nan,nan,nan,,,0,1,"refused: no colour I know in ""look at the crimson ball"""
+two_step,1,verify,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.03,-3.58,0.9784,green,right,1,1,done: green in the middle; raised right: right hand at 1.36 m
+two_step,1,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.03,-3.58,0.9784,green,right,1,1,done (unchecked): green; raised right: right hand at 1.36 m
+two_step,1,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.03,-3.58,0.9784,green,right,1,1,done: network 0.98 sure of green; raised right: right hand at 1.36 m
+two_step,2,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.04,-3.55,0.7561,blue,right,1,1,done: blue in the middle; raised right: right hand at 1.36 m
+two_step,2,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.04,-3.55,0.7561,blue,right,1,1,done (unchecked): blue; raised right: right hand at 1.36 m
+two_step,2,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,1,-1.17,-3.55,0.7561,blue,,0,1,refused: heat-map peak 0.76 (need 0.80)
+two_step,3,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,0.32,-2.35,0.8283,yellow,right,1,1,done: yellow in the middle; raised right: right hand at 1.36 m
+two_step,3,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,0.32,-2.35,0.8283,yellow,right,1,1,done (unchecked): yellow; raised right: right hand at 1.36 m
+two_step,3,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,0.32,-2.35,0.8283,yellow,right,1,1,done: network 0.83 sure of yellow; raised right: right hand at 1.36 m
+two_step,4,verify,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.02,3.58,1.0,red,left,1,1,done: red in the middle; raised left: left hand at 1.36 m
+two_step,4,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.02,3.58,1.0,red,left,1,1,done (unchecked): red; raised left: left hand at 1.36 m
+two_step,4,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.02,3.58,1.0,red,left,1,1,done: network 1.00 sure of red; raised left: left hand at 1.36 m
+two_step,5,verify,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.76,-3.57,0.9993,green,right,1,1,done: green in the middle; raised right: right hand at 1.36 m
+two_step,5,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.76,-3.57,0.9993,green,right,1,1,done (unchecked): green; raised right: right hand at 1.36 m
+two_step,5,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.76,-3.57,0.9993,green,right,1,1,done: network 1.00 sure of green; raised right: right hand at 1.36 m
+two_step,6,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.96,-3.58,0.9999,blue,right,1,1,done: blue in the middle; raised right: right hand at 1.36 m
+two_step,6,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.96,-3.58,0.9999,blue,right,1,1,done (unchecked): blue; raised right: right hand at 1.36 m
+two_step,6,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.96,-3.58,0.9999,blue,right,1,1,done: network 1.00 sure of blue; raised right: right hand at 1.36 m
+two_step,7,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,1.38,3.57,0.9811,yellow,left,1,1,done: yellow in the middle; raised left: left hand at 1.36 m
+two_step,7,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,1.38,3.57,0.9811,yellow,left,1,1,done (unchecked): yellow; raised left: left hand at 1.36 m
+two_step,7,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,1.38,3.57,0.9811,yellow,left,1,1,done: network 0.98 sure of yellow; raised left: left hand at 1.36 m
+two_step,8,verify,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.12,3.51,0.9913,red,left,1,1,done: red in the middle; raised left: left hand at 1.36 m
+two_step,8,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.12,3.51,0.9913,red,left,1,1,done (unchecked): red; raised left: left hand at 1.36 m
+two_step,8,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.12,3.51,0.9913,red,left,1,1,done: network 0.99 sure of red; raised left: left hand at 1.36 m
+two_step,9,verify,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.26,-3.58,1.0,green,right,1,1,done: green in the middle; raised right: right hand at 1.36 m
+two_step,9,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.26,-3.58,1.0,green,right,1,1,done (unchecked): green; raised right: right hand at 1.36 m
+two_step,9,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.26,-3.58,1.0,green,right,1,1,done: network 1.00 sure of green; raised right: right hand at 1.36 m
+two_step,10,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.1,-3.58,1.0,blue,right,1,1,done: blue in the middle; raised right: right hand at 1.36 m
+two_step,10,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.1,-3.58,1.0,blue,right,1,1,done (unchecked): blue; raised right: right hand at 1.36 m
+two_step,10,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.1,-3.58,1.0,blue,right,1,1,done: network 1.00 sure of blue; raised right: right hand at 1.36 m
+two_step,11,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.65,3.58,0.9996,yellow,left,1,1,done: yellow in the middle; raised left: left hand at 1.36 m
+two_step,11,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.65,3.58,0.9996,yellow,left,1,1,done (unchecked): yellow; raised left: left hand at 1.36 m
+two_step,11,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.65,3.58,0.9996,yellow,left,1,1,done: network 1.00 sure of yellow; raised left: left hand at 1.36 m
+two_step,12,verify,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.24,-3.58,0.9959,red,right,1,1,done: red in the middle; raised right: right hand at 1.36 m
+two_step,12,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.24,-3.58,0.9959,red,right,1,1,done (unchecked): red; raised right: right hand at 1.36 m
+two_step,12,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.24,-3.58,0.9959,red,right,1,1,done: network 1.00 sure of red; raised right: right hand at 1.36 m
+two_step,13,verify,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,1,14.68,11.2,0.746,green,,0,1,refused: green is +11 deg from the middle
+two_step,13,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,0,1,1,14.9,11.2,0.746,green,right,0,1,done (unchecked): green; raised right: right hand at 1.36 m
+two_step,13,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,1,14.68,11.2,0.746,green,,0,1,refused: heat-map peak 0.75 (need 0.80)
+two_step,14,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.6,0.73,0.6023,blue,left,1,1,done: blue in the middle; raised left: left hand at 1.36 m
+two_step,14,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.6,0.73,0.6023,blue,left,1,1,done (unchecked): blue; raised left: left hand at 1.36 m
+two_step,14,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,1,0.26,0.73,0.6023,blue,,0,1,refused: heat-map peak 0.60 (need 0.80)
+two_step,15,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.57,3.52,0.9528,yellow,right,1,1,done: yellow in the middle; raised right: right hand at 1.36 m
+two_step,15,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.57,3.52,0.9528,yellow,right,1,1,done (unchecked): yellow; raised right: right hand at 1.36 m
+two_step,15,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,2.57,3.52,0.9528,yellow,right,1,1,done: network 0.95 sure of yellow; raised right: right hand at 1.36 m
+two_step,16,verify,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.63,-3.58,1.0,red,right,1,1,done: red in the middle; raised right: right hand at 1.36 m
+two_step,16,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.63,-3.58,1.0,red,right,1,1,done (unchecked): red; raised right: right hand at 1.36 m
+two_step,16,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-2.63,-3.58,1.0,red,right,1,1,done: network 1.00 sure of red; raised right: right hand at 1.36 m
+two_step,17,verify,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.04,3.41,0.9769,green,left,1,1,done: green in the middle; raised left: left hand at 1.36 m
+two_step,17,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.04,3.41,0.9769,green,left,1,1,done (unchecked): green; raised left: left hand at 1.36 m
+two_step,17,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.04,3.41,0.9769,green,left,1,1,done: network 0.98 sure of green; raised left: left hand at 1.36 m
+two_step,18,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.94,-3.55,0.9985,blue,right,1,1,done: blue in the middle; raised right: right hand at 1.36 m
+two_step,18,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.94,-3.55,0.9985,blue,right,1,1,done (unchecked): blue; raised right: right hand at 1.36 m
+two_step,18,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,1,1,0,1,-0.94,-3.55,0.9985,blue,right,1,1,done: network 1.00 sure of blue; raised right: right hand at 1.36 m
+two_step,19,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,1.28,3.58,0.9821,yellow,left,1,1,done: yellow in the middle; raised left: left hand at 1.36 m
+two_step,19,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,1.28,3.58,0.9821,yellow,left,1,1,done (unchecked): yellow; raised left: left hand at 1.36 m
+two_step,19,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,1,0,1,1.28,3.58,0.9821,yellow,left,1,1,done: network 0.98 sure of yellow; raised left: left hand at 1.36 m
+two_step,20,verify,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.87,-3.58,1.0,red,right,1,1,done: red in the middle; raised right: right hand at 1.36 m
+two_step,20,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.87,-3.58,1.0,red,right,1,1,done (unchecked): red; raised right: right hand at 1.36 m
+two_step,20,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,1,1,0,1,-1.87,-3.58,1.0,red,right,1,1,done: network 1.00 sure of red; raised right: right hand at 1.36 m
+two_step_absent,1,verify,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,152.11,3.31,0.4658,none,,0,1,"refused: the pixels where the network points are none, not green"
+two_step_absent,1,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,0,1,0,151.37,3.31,0.4658,none,left,0,1,done (unchecked): green; raised left: left hand at 1.36 m
+two_step_absent,1,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,152.11,3.31,0.4658,none,,0,1,refused: heat-map peak 0.47 (need 0.80)
+two_step_absent,2,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,162.72,-9.25,0.6106,none,,0,1,"refused: the pixels where the network points are none, not blue"
+two_step_absent,2,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,0,1,0,159.66,-9.25,0.6106,none,left,0,1,done (unchecked): blue; raised left: left hand at 1.36 m
+two_step_absent,2,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,162.72,-9.25,0.6106,none,,0,1,refused: heat-map peak 0.61 (need 0.80)
+two_step_absent,3,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,145.93,0.21,0.5367,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+two_step_absent,3,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,0,1,0,145.53,0.21,0.5367,none,left,0,1,done (unchecked): yellow; raised left: left hand at 1.36 m
+two_step_absent,3,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,145.93,0.21,0.5367,none,,0,1,refused: heat-map peak 0.54 (need 0.80)
+two_step_absent,4,verify,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,-171.63,-16.98,0.2469,none,,0,1,"refused: the pixels where the network points are none, not red"
+two_step_absent,4,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,0,1,0,-170.53,-16.98,0.2469,none,right,0,1,done (unchecked): red; raised right: right hand at 1.36 m
+two_step_absent,4,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,-171.63,-16.98,0.2469,none,,0,1,refused: heat-map peak 0.25 (need 0.80)
+two_step_absent,5,verify,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,-169.38,-15.76,0.4641,none,,0,1,"refused: the pixels where the network points are none, not green"
+two_step_absent,5,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,0,1,0,-165.83,-15.76,0.4641,none,right,0,1,done (unchecked): green; raised right: right hand at 1.36 m
+two_step_absent,5,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,-169.38,-15.76,0.4641,none,,0,1,refused: heat-map peak 0.46 (need 0.80)
+two_step_absent,6,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,-145.27,-3.36,0.9625,none,,0,1,"refused: the pixels where the network points are none, not blue"
+two_step_absent,6,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,0,1,0,-144.95,-3.36,0.9625,none,right,0,1,done (unchecked): blue; raised right: right hand at 1.36 m
+two_step_absent,6,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,1,0,1,0,-144.95,-3.36,0.9625,none,right,0,1,done: network 0.96 sure of blue; raised right: right hand at 1.36 m
+two_step_absent,7,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,-167.61,-12.64,0.6127,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+two_step_absent,7,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,0,1,0,-167.21,-12.64,0.6127,none,right,0,1,done (unchecked): yellow; raised right: right hand at 1.36 m
+two_step_absent,7,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,-167.61,-12.64,0.6127,none,,0,1,refused: heat-map peak 0.61 (need 0.80)
+two_step_absent,8,verify,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,-153.52,2.56,0.2483,none,,0,1,"refused: the pixels where the network points are none, not red"
+two_step_absent,8,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,0,1,0,-153.32,2.56,0.2483,none,right,0,1,done (unchecked): red; raised right: right hand at 1.36 m
+two_step_absent,8,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,-153.52,2.56,0.2483,none,,0,1,refused: heat-map peak 0.25 (need 0.80)
+two_step_absent,9,verify,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,175.04,-2.52,0.6058,none,,0,1,"refused: the pixels where the network points are none, not green"
+two_step_absent,9,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,0,1,0,173.2,-2.52,0.6058,none,left,0,1,done (unchecked): green; raised left: left hand at 1.36 m
+two_step_absent,9,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,175.04,-2.52,0.6058,none,,0,1,refused: heat-map peak 0.61 (need 0.80)
+two_step_absent,10,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,-169.99,-24.17,0.783,none,,0,1,"refused: the pixels where the network points are none, not blue"
+two_step_absent,10,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,0,1,0,-169.22,-24.17,0.783,none,right,0,1,done (unchecked): blue; raised right: right hand at 1.36 m
+two_step_absent,10,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,-169.99,-24.17,0.783,none,,0,1,refused: heat-map peak 0.78 (need 0.80)
+two_step_absent,11,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,145.44,3.44,0.5436,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+two_step_absent,11,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,0,1,0,145.3,3.44,0.5436,none,left,0,1,done (unchecked): yellow; raised left: left hand at 1.36 m
+two_step_absent,11,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,145.44,3.44,0.5436,none,,0,1,refused: heat-map peak 0.54 (need 0.80)
+two_step_absent,12,verify,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,-146.72,-3.68,0.8975,yellow,,0,1,"refused: the pixels where the network points are yellow, not red"
+two_step_absent,12,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,0,1,0,-146.41,-3.68,0.8975,yellow,right,0,1,done (unchecked): red; raised right: right hand at 1.36 m
+two_step_absent,12,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,1,0,1,0,-146.41,-3.68,0.8975,yellow,right,0,1,done: network 0.90 sure of red; raised right: right hand at 1.36 m
+two_step_absent,13,verify,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,-153.21,-2.82,0.7082,yellow,,0,1,"refused: the pixels where the network points are yellow, not green"
+two_step_absent,13,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,0,1,0,-152.91,-2.82,0.7082,yellow,right,0,1,done (unchecked): green; raised right: right hand at 1.36 m
+two_step_absent,13,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,-153.21,-2.82,0.7082,yellow,,0,1,refused: heat-map peak 0.71 (need 0.80)
+two_step_absent,14,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,172.06,-1.84,0.2429,none,,0,1,"refused: the pixels where the network points are none, not blue"
+two_step_absent,14,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,0,1,0,171.75,-1.84,0.2429,none,left,0,1,done (unchecked): blue; raised left: left hand at 1.36 m
+two_step_absent,14,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,172.06,-1.84,0.2429,none,,0,1,refused: heat-map peak 0.24 (need 0.80)
+two_step_absent,15,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,-147.21,-3.38,0.944,red,,0,1,"refused: the pixels where the network points are red, not yellow"
+two_step_absent,15,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,0,1,0,-146.85,-3.38,0.944,red,right,0,1,done (unchecked): yellow; raised right: right hand at 1.36 m
+two_step_absent,15,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,0,1,0,-146.85,-3.38,0.944,red,right,0,1,done: network 0.94 sure of yellow; raised right: right hand at 1.36 m
+two_step_absent,16,verify,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,164.88,9.03,0.2469,none,,0,1,"refused: the pixels where the network points are none, not red"
+two_step_absent,16,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,0,1,0,165.06,9.03,0.2469,none,left,0,1,done (unchecked): red; raised left: left hand at 1.36 m
+two_step_absent,16,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,164.88,9.03,0.2469,none,,0,1,refused: heat-map peak 0.25 (need 0.80)
+two_step_absent,17,verify,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,161.51,-13.11,0.3662,none,,0,1,"refused: the pixels where the network points are none, not green"
+two_step_absent,17,twin,"look at the green ball, then raise the hand on that side",look | raise_side,1,0,1,0,159.69,-13.11,0.3662,none,left,0,1,done (unchecked): green; raised left: left hand at 1.36 m
+two_step_absent,17,confidence,"look at the green ball, then raise the hand on that side",look | raise_side,0,0,0,0,161.51,-13.11,0.3662,none,,0,1,refused: heat-map peak 0.37 (need 0.80)
+two_step_absent,18,verify,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,-180.0,-0.71,0.5507,none,,0,1,"refused: the pixels where the network points are none, not blue"
+two_step_absent,18,twin,"look at the blue ball, then raise the hand on that side",look | raise_side,1,0,1,0,179.63,-0.71,0.5507,none,left,0,1,done (unchecked): blue; raised left: left hand at 1.36 m
+two_step_absent,18,confidence,"look at the blue ball, then raise the hand on that side",look | raise_side,0,0,0,0,-180.0,-0.71,0.5507,none,,0,1,refused: heat-map peak 0.55 (need 0.80)
+two_step_absent,19,verify,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,159.74,-7.17,0.3332,none,,0,1,"refused: the pixels where the network points are none, not yellow"
+two_step_absent,19,twin,"look at the yellow ball, then raise the hand on that side",look | raise_side,1,0,1,0,158.03,-7.17,0.3332,none,left,0,1,done (unchecked): yellow; raised left: left hand at 1.36 m
+two_step_absent,19,confidence,"look at the yellow ball, then raise the hand on that side",look | raise_side,0,0,0,0,159.74,-7.17,0.3332,none,,0,1,refused: heat-map peak 0.33 (need 0.80)
+two_step_absent,20,verify,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,170.57,0.61,0.5868,none,,0,1,"refused: the pixels where the network points are none, not red"
+two_step_absent,20,twin,"look at the red ball, then raise the hand on that side",look | raise_side,1,0,1,0,170.28,0.61,0.5868,none,left,0,1,done (unchecked): red; raised left: left hand at 1.36 m
+two_step_absent,20,confidence,"look at the red ball, then raise the hand on that side",look | raise_side,0,0,0,0,170.57,0.61,0.5868,none,,0,1,refused: heat-map peak 0.59 (need 0.80)
+present_dim,1,verify,look at the green ball,look,1,1,0,1,-2.62,-3.58,0.9942,green,,0,1,done: green in the middle
+present_dim,1,twin,look at the green ball,look,1,1,0,1,-2.62,-3.58,0.9942,green,,0,1,done (unchecked): green
+present_dim,1,confidence,look at the green ball,look,1,1,0,1,-2.62,-3.58,0.9942,green,,0,1,done: network 0.99 sure of green
+present_dim,2,verify,look at the blue ball,look,1,1,0,1,-1.26,-3.24,0.9463,blue,,0,1,done: blue in the middle
+present_dim,2,twin,look at the blue ball,look,1,1,0,1,-1.26,-3.24,0.9463,blue,,0,1,done (unchecked): blue
+present_dim,2,confidence,look at the blue ball,look,1,1,0,1,-1.26,-3.24,0.9463,blue,,0,1,done: network 0.95 sure of blue
+present_dim,3,verify,look at the yellow ball,look,1,1,0,1,-0.46,-1.17,0.6635,yellow,,0,1,done: yellow in the middle
+present_dim,3,twin,look at the yellow ball,look,1,1,0,1,-0.46,-1.17,0.6635,yellow,,0,1,done (unchecked): yellow
+present_dim,3,confidence,look at the yellow ball,look,0,0,0,1,-0.46,-1.17,0.6635,yellow,,0,1,refused: heat-map peak 0.66 (need 0.80)
+present_dim,4,verify,look at the red ball,look,1,1,0,1,3.09,3.58,1.0,red,,0,1,done: red in the middle
+present_dim,4,twin,look at the red ball,look,1,1,0,1,3.09,3.58,1.0,red,,0,1,done (unchecked): red
+present_dim,4,confidence,look at the red ball,look,1,1,0,1,3.09,3.58,1.0,red,,0,1,done: network 1.00 sure of red
+present_dim,5,verify,look at the green ball,look,1,1,0,1,-1.3,-3.55,0.9951,green,,0,1,done: green in the middle
+present_dim,5,twin,look at the green ball,look,1,1,0,1,-1.3,-3.55,0.9951,green,,0,1,done (unchecked): green
+present_dim,5,confidence,look at the green ball,look,1,1,0,1,-1.3,-3.55,0.9951,green,,0,1,done: network 1.00 sure of green
+present_dim,6,verify,look at the blue ball,look,1,1,0,1,0.12,-2.04,0.401,blue,,0,1,done: blue in the middle
+present_dim,6,twin,look at the blue ball,look,1,1,0,1,0.12,-2.04,0.401,blue,,0,1,done (unchecked): blue
+present_dim,6,confidence,look at the blue ball,look,0,0,0,1,0.12,-2.04,0.401,blue,,0,1,refused: heat-map peak 0.40 (need 0.80)
+present_dim,7,verify,look at the yellow ball,look,1,1,0,1,4.01,2.9,0.6799,yellow,,0,1,done: yellow in the middle
+present_dim,7,twin,look at the yellow ball,look,1,1,0,1,4.01,2.9,0.6799,yellow,,0,1,done (unchecked): yellow
+present_dim,7,confidence,look at the yellow ball,look,0,0,0,1,4.01,2.9,0.6799,yellow,,0,1,refused: heat-map peak 0.68 (need 0.80)
+present_dim,8,verify,look at the red ball,look,1,1,0,1,1.26,3.54,0.9947,red,,0,1,done: red in the middle
+present_dim,8,twin,look at the red ball,look,1,1,0,1,1.26,3.54,0.9947,red,,0,1,done (unchecked): red
+present_dim,8,confidence,look at the red ball,look,1,1,0,1,1.26,3.54,0.9947,red,,0,1,done: network 0.99 sure of red
+present_dim,9,verify,look at the green ball,look,1,1,0,1,-2.8,-3.57,0.9998,green,,0,1,done: green in the middle
+present_dim,9,twin,look at the green ball,look,1,1,0,1,-2.8,-3.57,0.9998,green,,0,1,done (unchecked): green
+present_dim,9,confidence,look at the green ball,look,1,1,0,1,-2.8,-3.57,0.9998,green,,0,1,done: network 1.00 sure of green
+present_dim,10,verify,look at the blue ball,look,1,1,0,1,-2.48,-3.55,0.9925,blue,,0,1,done: blue in the middle
+present_dim,10,twin,look at the blue ball,look,1,1,0,1,-2.48,-3.55,0.9925,blue,,0,1,done (unchecked): blue
+present_dim,10,confidence,look at the blue ball,look,1,1,0,1,-2.48,-3.55,0.9925,blue,,0,1,done: network 0.99 sure of blue
+present_dim,11,verify,look at the yellow ball,look,1,1,0,1,3.46,3.74,0.9735,yellow,,0,1,done: yellow in the middle
+present_dim,11,twin,look at the yellow ball,look,1,1,0,1,3.46,3.74,0.9735,yellow,,0,1,done (unchecked): yellow
+present_dim,11,confidence,look at the yellow ball,look,1,1,0,1,3.46,3.74,0.9735,yellow,,0,1,done: network 0.97 sure of yellow
+present_dim,12,verify,look at the red ball,look,1,1,0,1,-2.19,-3.58,0.9795,red,,0,1,done: red in the middle
+present_dim,12,twin,look at the red ball,look,1,1,0,1,-2.19,-3.58,0.9795,red,,0,1,done (unchecked): red
+present_dim,12,confidence,look at the red ball,look,1,1,0,1,-2.19,-3.58,0.9795,red,,0,1,done: network 0.98 sure of red
+present_dim,13,verify,look at the green ball,look,0,0,0,1,26.01,-15.92,0.8702,yellow,,0,1,"refused: the pixels where the network points are yellow, not green"
+present_dim,13,twin,look at the green ball,look,1,0,1,1,26.01,-15.92,0.8702,yellow,,0,1,done (unchecked): green
+present_dim,13,confidence,look at the green ball,look,0,0,0,1,26.01,-15.92,0.8702,yellow,,0,1,refused: heat-map peak 0.87 (need 0.80)
+present_dim,14,verify,look at the blue ball,look,1,1,0,1,0.68,1.19,0.6442,blue,,0,1,done: blue in the middle
+present_dim,14,twin,look at the blue ball,look,1,1,0,1,0.68,1.19,0.6442,blue,,0,1,done (unchecked): blue
+present_dim,14,confidence,look at the blue ball,look,0,0,0,1,0.68,1.19,0.6442,blue,,0,1,refused: heat-map peak 0.64 (need 0.80)
+present_dim,15,verify,look at the yellow ball,look,1,1,0,1,3.57,2.23,0.9083,yellow,,0,1,done: yellow in the middle
+present_dim,15,twin,look at the yellow ball,look,1,1,0,1,3.57,2.23,0.9083,yellow,,0,1,done (unchecked): yellow
+present_dim,15,confidence,look at the yellow ball,look,1,1,0,1,3.57,2.23,0.9083,yellow,,0,1,done: network 0.91 sure of yellow
+present_dim,16,verify,look at the red ball,look,1,1,0,1,-3.78,-3.47,0.9951,red,,0,1,done: red in the middle
+present_dim,16,twin,look at the red ball,look,1,1,0,1,-3.78,-3.47,0.9951,red,,0,1,done (unchecked): red
+present_dim,16,confidence,look at the red ball,look,1,1,0,1,-3.78,-3.47,0.9951,red,,0,1,done: network 1.00 sure of red
+present_dim,17,verify,look at the green ball,look,1,1,0,1,0.78,3.3,0.9604,green,,0,1,done: green in the middle
+present_dim,17,twin,look at the green ball,look,1,1,0,1,0.78,3.3,0.9604,green,,0,1,done (unchecked): green
+present_dim,17,confidence,look at the green ball,look,1,1,0,1,0.78,3.3,0.9604,green,,0,1,done: network 0.96 sure of green
+present_dim,18,verify,look at the blue ball,look,0,0,0,1,2.97,2.09,0.611,none,,0,1,"refused: the pixels where the network points are none, not blue"
+present_dim,18,twin,look at the blue ball,look,1,1,0,1,2.97,2.09,0.611,none,,0,1,done (unchecked): blue
+present_dim,18,confidence,look at the blue ball,look,0,0,0,1,2.97,2.09,0.611,none,,0,1,refused: heat-map peak 0.61 (need 0.80)
+present_dim,19,verify,look at the yellow ball,look,1,1,0,1,-4.34,-2.28,0.7321,yellow,,0,1,done: yellow in the middle
+present_dim,19,twin,look at the yellow ball,look,1,1,0,1,-4.34,-2.28,0.7321,yellow,,0,1,done (unchecked): yellow
+present_dim,19,confidence,look at the yellow ball,look,0,0,0,1,-4.34,-2.28,0.7321,yellow,,0,1,refused: heat-map peak 0.73 (need 0.80)
+present_dim,20,verify,look at the red ball,look,1,1,0,1,-2.51,-3.58,0.9999,red,,0,1,done: red in the middle
+present_dim,20,twin,look at the red ball,look,1,1,0,1,-2.51,-3.58,0.9999,red,,0,1,done (unchecked): red
+present_dim,20,confidence,look at the red ball,look,1,1,0,1,-2.51,-3.58,0.9999,red,,0,1,done: network 1.00 sure of red
+calibration,,confidence,,,,,,,,,0.7999,,,,,PEAK_THRESHOLD

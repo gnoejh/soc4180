@@ -1,0 +1,44 @@
+PART 2: learning when to refuse. PPO (median [min-max] of 3 training seeds) against the best simple rule
+chosen on the TRAINING scenes only. 'test' = seeds 1-20 (Part 1's scenes), 'fresh' = seeds 401-500 (never
+looked at while writing or fixing the code). Light x 1.
+
+                               training reward                test (of 20)              fresh (of 100)
+agent            lambda          PPO      rule     present ok    absent FD     present ok    absent FD
+verify                                                     19            0             99            0
+twin                                                       19           20            100          100
+confidence_rule                                            18            5             85           26
+
+rl_evidence           1       +0.459    +0.463     19 [19-19]      0 [0-0]     99 [99-99]     0 [0-0]
+  rule_evidence       1                                    19            0             99            0   (named>=0.04 |az|<=5)
+rl_evidence           3       +0.445    +0.455     19 [19-19]      0 [0-0]     99 [99-99]     0 [0-0]
+  rule_evidence       3                                    19            0             99            0   (named>=0.04 |az|<=5)
+rl_evidence          10       +0.410    +0.432     19 [19-19]      0 [0-0]     99 [99-99]     0 [0-0]
+  rule_evidence      10                                    19            0             99            0   (named>=0.24 |az|<=5)
+rl_evidence          30       +0.346    +0.403     19 [19-19]      0 [0-0]     99 [99-99]     0 [0-0]
+  rule_evidence      30                                    19            0             93            0   (named>=0.44 |az|<=4)
+
+rl_confidence         1       +0.289    +0.278     18 [18-18]      6 [6-6]     79 [79-81]    18 [18-19]
+  rule_confidence      1                                    18            6             82           26   (0.7201)
+rl_confidence         3       +0.241    +0.239     15 [15-15]      3 [3-3]     57 [55-59]     3 [3-3]
+  rule_confidence      3                                    15            3             58            5   (0.9126)
+rl_confidence        10       +0.000    +0.217      0 [0-15]      0 [0-2]      0 [0-54]     0 [0-3]
+  rule_confidence     10                                    14            0             45            0   (0.9654)
+rl_confidence        30       +0.000    +0.217      0 [0-0]      0 [0-0]      0 [0-0]     0 [0-0]
+  rule_confidence     30                                    14            0             45            0   (0.9654)
+
+CONVERGENCE: 13/24 PPO policies reach the simple rule's training reward (within 0.02). Below that, PPO under-trained: it did not find what a threshold finds.
+
+Light sweep (test seeds 1-20 at each light level; PPO and rules: lambda 10, PPO median of 3 seeds):
+ light            verify       rl_evidence   confidence_rule   rule_confidence     rl_confidence              twin
+          ok / absent FD    ok / absent FD    ok / absent FD    ok / absent FD    ok / absent FD    ok / absent FD
+   1.0         19/20  0         19/20  0         18/20  5         14/20  0          0/20  0         19/20 20
+   0.7         18/20  0         17/20  0         15/20  8         11/20  0          0/20  0         19/20 20
+   0.5         17/20  0         17/20  0         15/20  3          9/20  0          0/20  0         18/20 20
+   0.3         10/20  0         10/20  0         11/20  3          5/20  0          0/20  0         15/20 20
+   0.2          4/20  0          2/20  0          7/20  2          2/20  0          0/20  0         10/20 20
+   0.1          0/20  0          0/20  0          0/20  0          0/20  0          0/20  0          5/20 20
+
+R3 (policy evidence, lambda 10, seed 0, all light levels): present balls the verifier refused but the learned agent got right: 0; looked again on 0/86 balls already centred
+
+(a) rl_evidence absent false done 0/20  (b) present correct 19/20  (c) rl_confidence present correct 0/20, absent false done 0/20
+PART 2 CHECK (a-c) PASS   ((d), the live agreement, is printed by --live)

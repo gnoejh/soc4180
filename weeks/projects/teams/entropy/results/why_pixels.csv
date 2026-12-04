@@ -1,0 +1,11 @@
+colour,light,ball_pixels,hue_reads_own_colour,rgb_reads_own_colour,gated_pixels,hue_reads_own_colour_of_gated
+red,1.0,875,0.8309,0.248,772,0.9417
+red,0.5,875,0.6594,0.0,627,0.9203
+green,1.0,589,0.8455,0.3701,566,0.8799
+green,0.5,589,0.7029,0.0,474,0.8734
+blue,1.0,689,0.9768,0.3614,679,0.9912
+blue,0.5,689,0.8491,0.0,608,0.9622
+yellow,1.0,638,0.8605,0.2461,549,1.0
+yellow,0.5,638,0.7633,0.0,487,1.0
+(not a ball),1.0,,,"nearest ball hue, blended pixels at a ball's rim: 0.119",,"floor, sky and robot: 0.311"
+(not a ball),0.5,,,"nearest ball hue, blended pixels at a ball's rim: 0.121",,"floor, sky and robot: no pixel passes the gate"

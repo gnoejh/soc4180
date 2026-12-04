@@ -65,19 +65,25 @@ CHECKPOINTS = HERE / "checkpoints"
 
 # =============================================================================
 # 1. CHANGE: the question and the prediction -- written and DATED in proposal.md
-#    BEFORE the first real run. The text below is a DRAFT: rewrite it in your words.
+#    BEFORE the first real run. Frozen 2026-12-04 (proposal.md, sections 2 and 5).
 # =============================================================================
 QUESTION = ("In which test worlds does PPO trained with domain randomisation survive a larger "
             "exact sideways shove than the same PPO trained in the nominal world, and by how much?")
-PREDICTION = ("DRAFT -- rewrite before the first real run: PPO random's threshold is at least "
-              "20 N above PPO nominal's in every test world, the largest gap with a heavy torso, "
-              "because mass was inside its training range and the nominal policy never felt it.")
+PREDICTION = ("(2026-12-04) For every seed K, PPO random_sK's threshold is at least 20 N above "
+              "PPO nominal_sK's in nominal, heavy (+15 kg), ice (friction 0.2) and weak servos "
+              "(kp 0.6); the largest gap, about 40 N, with +15 kg; with +25 kg the gap is below "
+              "20 N (both fall at low forces). Because the policy never sees mass, friction or kp, "
+              "random learned one response for the whole training range (mass -5..+10 kg, "
+              "friction 0.3-1.2, kp 0.7-1.3) that carries a little past its edges, while nominal "
+              "is fitted to one world; +25 kg is 15 kg past the edge, beyond anything either felt.")
 
 SEEDS = (0, 1, 2)                             # training seeds (run_all.py --seeds 0 1 2)
 YOURS, TWIN = "PPO random_s{}", "PPO nominal_s{}"   # the pair the CHECK compares, {} = the seed
-STAND_FRACTION = 0.8                          # a force "stands" if >= 80 % of episodes stand
+STAND_FRACTION = 0.8                          # a force "stands" if >= 80 % of episodes stand (8 of 10)
 MARGIN = 20.0                                 # CHECK: for EVERY seed, yours >= twin + MARGIN N ...
-CHECK_WORLDS = None                           # ... in these worlds (None = every test world)
+CHECK_WORLDS = ("nominal", "heavy (+15 kg)",  # ... in these worlds; +25 kg is left out: the
+                "ice (friction 0.2)",         # prediction says no gap there (still printed)
+                "weak servos (kp 0.6)")
 
 
 # =============================================================================

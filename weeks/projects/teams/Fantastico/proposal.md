@@ -1,10 +1,6 @@
 # Project proposal (one page)
 
-**Team:** <name> · **Members:** <names> · **Catalogue entry:** P8 · **Date:** <YYYY-MM-DD>
-
-> DRAFT. Fill in the names and the date, and rewrite sections 2 and 5 in your own words
-> **before the first real run** of `project.py` (a run that writes `results.csv`).
-> Copy the final PREDICTION text into `project.py` as well.
+**Team:** Fantastico · **Members:** Arman Mannapov (A), Maxkamov Shoxrux (B), <name of C>, <name of D> · **Catalogue entry:** P8 · **Date:** 2026-12-04
 
 ## 1. The question (one sentence)
 
@@ -16,12 +12,29 @@ The quantity that answers it, and its unit: the **threshold**, the largest sidew
 (N, 0.2 s on the torso) up to which every tested force stands in at least 8 of 10
 episodes, per policy and per test world.
 
-## 2. The prediction (written before the first real run)
+## 2. The prediction (written 2026-12-04, before the first real run)
 
-> We predict <PPO random's threshold is at least N N above PPO nominal's in every test
-> world; the largest gap in <world>; in <world> neither policy ...>, because <reason:
-> which parameters were inside the training range (friction 0.3-1.2, mass -5..+10 kg,
-> kp 0.7-1.3) and which test worlds lie outside it>.
+> We predict that, for every training seed K, **PPO random_sK's threshold is at least
+> 20 N above PPO nominal_sK's in four test worlds: nominal, heavy (+15 kg), ice
+> (friction 0.2) and weak servos (kp 0.6)**. The largest gap, about 40 N, will be with
+> +15 kg. With +25 kg the gap will be below 20 N, because both policies fall at low
+> forces there.
+>
+> **Why.** The policy sees 42 numbers and never the mass, the friction or the servo
+> gain. PPO random therefore learned one response that has to work across the whole
+> training range (mass -5..+10 kg, friction 0.3-1.2, kp 0.7-1.3). PPO nominal is fitted
+> to one world only. A response built for that range should carry a little past its
+> edges: +15 kg is 5 kg past the heaviest training torso, friction 0.2 is 0.1 below the
+> most slippery and kp 0.6 is 0.1 below the softest servos. It should also help a
+> little in the nominal world. Mass is the change PPO nominal has never felt at all, so
+> the gap should be largest there; week 9 measured about +40 N with +15 kg and +20 N in
+> the nominal world. +25 kg is 15 kg past the edge. No policy has felt anything like it,
+> and the kp-500 servos sag more under the extra load, so we expect both policies to
+> fall early and no clear gap.
+>
+> Before writing this prediction we had seen week 9's numbers (catalogue, P8), a trial
+> run of one episode per cell, and the training curves of the 15 retrained policies
+> (`checkpoints/*.csv`).
 
 ## 3. The twin
 
@@ -47,16 +60,29 @@ k: the same push moment and starting crouch). `hold` (zero action) is printed as
   and add them to the same grid, to say *which* of the three randomisations buys which
   robustness.
 
-## 5. The check rule (draft; frozen in week 14)
+## 5. The check rule (frozen 2026-12-04, before the first evaluation)
 
 > PASS if, for every training seed K in 0, 1, 2, PPO random_sK's threshold is >= PPO
-> nominal_sK's + 20 N in every test world
-> (a force stands if >= 8 of 10 episodes stand).
+> nominal_sK's + 20 N in each of nominal, heavy (+15 kg), ice (friction 0.2) and weak
+> servos (kp 0.6). A force stands if >= 8 of 10 episodes stand.
+
+That is 3 seeds x 4 worlds = 12 comparisons, and all 12 must hold. `SEEDS`, `MARGIN = 20`,
+`STAND_FRACTION = 0.8` and `CHECK_WORLDS` in `project.py` say the same.
+
+- **20 N** is one step of the force grid, the smallest difference the grid can show.
+  The course judges by margins of at least this size.
+- **8 of 10** forgives one or two unlucky push moments. A 6-of-10 rule would count
+  near coin flips as "stands".
+- **+25 kg is left out** because our prediction is that there is no gap there. If it
+  were in the rule, the rule would contradict the prediction. Its thresholds are still
+  printed and reported.
+- A gap of exactly one grid step (as in week 9's nominal world) can fail for one seed.
+  A `FAIL` will be reported as a `FAIL`, with its diagnosis.
 
 ## 6. Risks and the fallback
 
-- **Compute.** On the team Mac 3 M steps take ~6 min with 8 environments (measured 2026-12-04). The main question needs no training
-  (week 9's checkpoints). If a one-parameter policy does not learn, we report its learning
+- **Compute.** On the team Mac 3 M steps take ~6 min with 8 environments (measured 2026-12-04). All 15 policies (5 worlds x
+  3 seeds) are trained and committed. If a one-parameter policy does not learn, we report its learning
   curve (`checkpoints/*.csv`) and diagnose it rather than claim a result.
 - **Knife edges.** Thresholds near a 10 N step may flip between laptops. We judge by
   margins of >= 20 N and print every count.

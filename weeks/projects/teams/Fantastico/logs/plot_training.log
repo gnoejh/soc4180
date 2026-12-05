@@ -1,0 +1,19 @@
+policy                final  last 500k   (episode length, of 250)
+nominal_s0              179      175.0
+nominal_s1              168      168.8
+nominal_s2              177      170.0
+random_s0               174      167.2
+random_s1               186      177.6
+random_s2               164      169.4
+mass_s0                 177      173.6
+mass_s1                 169      174.6
+mass_s2                 166      170.4
+friction_s0             170      173.6
+friction_s1             179      175.2
+friction_s2             173      171.2
+kp_s0                   176      171.0
+kp_s1                   175      169.8
+kp_s2                   176      166.8
+week 9 nominal          164      172.8
+week 9 random           169      173.4
+saved weeks/projects/teams/Fantastico/training.png

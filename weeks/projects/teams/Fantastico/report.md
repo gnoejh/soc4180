@@ -49,16 +49,128 @@ episodes, per policy and per test world.
 
 ## 2. The setup
 
-*(пишет B)* The robot and the scene (`G1PushEnv`: the crouched G1, the push on the torso);
-what the policy sees (42 numbers, `privileged=False`) and what it does **not** see (mass,
-friction, kp, the push); the network and PPO settings; the five training worlds with their
-ranges; 3 seeds; 3 M steps; the training time on the team Mac (`logs/train_*.log`); where
-the code came from. Figure: `training.png` (`plot_training.py`).
+*(пишет B — Shoxrux)*
+
+**The robot and the task.** The Unitree G1 humanoid (MuJoCo Menagerie) in the course's
+`soc4180.envs.G1PushEnv`. Every episode starts in a bent-knee crouch (each leg joint
+nudged by up to 0.02 rad) and lasts 5 s. Decisions are made at 50 Hz, so an episode
+is 250 decisions. At a random moment between 1 s and 3 s a horizontal force pushes
+the torso (`xfrc_applied` on `torso_link`) for 0.2 s, ten decisions. In training, the
+size is uniform in 0-200 N and the direction is uniform over 360 degrees. The episode ends early, as a
+fall, when the torso tilts past sin(tilt) > 0.7 (44.4 degrees).
+
+**What the policy sees and does.**
+
+| | |
+| --- | --- |
+| sees (42 numbers) | gravity in the body frame (3), torso gyro (3), the 12 leg joint angles minus the crouch, the 12 leg joint velocities, its own previous action (12) |
+| does **not** see | the torso mass, the floor friction, the servo stiffness, the push (size, direction, moment), its own height or velocity (`privileged=False`) |
+| does | 12 numbers in [-1, 1]; each leg servo's target = crouch + 0.3 rad x action. The arms and waist hold the crouch; the servos are MuJoCo position actuators (kp 500) |
+| reward per decision | 1.5 exp(-v^2/0.25) for standing still (v = forward pelvis velocity) + 0.5 x uprightness + 0.5 alive - 0.01 sum(a^2) - 0.05 sum((a - a_prev)^2): at most 2.5, so at most 625 per episode |
+
+**The learner.** PPO from stable-baselines3. The actor and the critic are each a network
+42 -> 128 -> 128 (tanh), and the actor outputs 12 means. `log_std_init = -2`, so
+the exploration std starts at 0.135. This is week 8's lesson: with std 1.0 the
+sampled robot falls before the push arrives, and PPO learns only about falling.
+Each update uses 4,096 steps (8 environments x 512, as week 9's 16 x 256), with
+batch 1024, 5 epochs, learning rate 3e-4 and gamma 0.99. Everything else is SB3's
+default (GAE lambda 0.95, clip 0.2). Each policy trains for 3 M steps (3,002,368:
+733 updates), on the CPU. Every setting is recorded in
+`checkpoints/push_<world>_s<seed>.json`.
+
+**Five training worlds.** Each training episode draws its world from one of these
+uniform ranges (`project.py`, `training_worlds()`). The ranges are week 9's
+`RANDOM_WORLD`.
+
+| training world | friction scale | torso mass added | servo stiffness (kp) scale |
+| --- | --- | --- | --- |
+| `nominal` | 1.0 | 0 kg | 1.0 |
+| `random` | 0.3-1.2 | -5..+10 kg | 0.7-1.3 |
+| `mass` | 1.0 | -5..+10 kg | 1.0 |
+| `friction` | 0.3-1.2 | 0 kg | 1.0 |
+| `kp` | 1.0 | 0 kg | 0.7-1.3 |
+
+When kp is scaled by k, the servo damping is scaled by sqrt(k), so every joint keeps its damping ratio.
+
+**Three seeds per world: 15 policies.** Seeds 0, 1 and 2. A seed sets the network's
+first weights, PPO's sampled actions and every environment's random stream (worker i
+of seed K resets with seed 1000 K + i). Three seeds show whether a difference survives
+a different training run.
+
+**Where it ran.** On the team Mac (Apple M4 Pro, 12 cores, 24 GB), 2026-12-04, one
+command: `run_all.py --train-only --seeds 0 1 2`. Each policy took 5.1-5.5 min,
+79 min for all 15 (`logs/train_*.log`). Week 9's checkpoints took ~16 min each
+(`seconds` in their csv).
+
+**Where the code came from.** Week 9's `lab.py` and its two checkpoints. The SB3
+call that made them is week 9's training script (`git show
+7e79ce0:weeks/12-robustness/robust.py`), copied with the same settings. The shape
+comes from the project template (`templates/project_template.py`). `light_vec.py`
+is ours. It runs the environment workers without importing torch: SB3's own
+workers committed ~1.8 GB each and ran a 16 GB Windows laptop out of memory (see
+the team README).
+
+![Learning curves](training.png)
+
+**Did every policy learn?** Yes. `plot_training.py` reads `checkpoints/*.csv` and
+prints `logs/plot_training.log`. Every one of the 15 curves rises from 103-143
+decisions at 0.1 M steps to a plateau by ~1 M steps:
+
+- final training episode length: 164-186 of 250;
+- mean over the last 500 k steps: 166.8-177.6;
+- week 9's two checkpoints, for reference: 172.8 and 173.4.
+
+No world and no seed stands apart.
+
+The plateau sits well below 250 for two reasons:
+- training shoves reach 200 N in any direction;
+- shoves from the front or back are far harder than sideways ones. In the nominal
+  test world, every one of the six twin policies already fails at 60 N when shoved
+  from behind (threshold 0 N in `logs/evaluate_back.log`); sideways, the same six
+  hold 60-80 N.
+
+So many training episodes end in a fall whatever the policy does. Each training
+world is also scored only in its own worlds. **The training curves therefore
+cannot rank the policies.** The evaluation can: identical, exact sideways shoves
+in the same five test worlds (section 4).
 
 ## 3. The twin
 
-*(пишет B)* What exactly differs between `PPO random_sK` and `PPO nominal_sK` (only the
-worlds the training episodes drew from) and why that one change answers the question.
+*(пишет B — Shoxrux)*
+
+**`PPO random_sK` against `PPO nominal_sK`, for each seed K = 0, 1, 2.** Within a
+pair, everything is the same:
+- the environment code, observation, action and reward;
+- the network and every PPO setting;
+- the 3 M steps and the 8 environments;
+- the seed K, so the same first weights.
+
+Exactly one thing differs: the world dict each training episode draws from.
+`random` draws friction x0.3-1.2, torso mass -5..+10 kg and kp x0.7-1.3 anew every
+episode; `nominal` holds them at 1.0, 0 kg and 1.0.
+
+The pair is closer still. `NOMINAL_WORLD` is written as ranges of zero width,
+(1, 1) and (0, 0), so the nominal environment uses the same random numbers as the
+random one. As a result, the k-th training episode of worker i gets **the same push**
+(moment, size, direction) and the same starting crouch in both twins. Checked:
+50 of 50 episodes identical for worker 0 of seed 0. The policy's own sampled
+actions still differ (they come from torch, and the two policies drift apart).
+Only the world differs.
+
+**Why this answers the question.** Both twins are tested on identical episodes:
+the same test worlds and forces, and episode k uses seed k (the same push moment
+and crouch). So a difference in threshold within a pair can only come from the
+training worlds. Pairing by seed keeps the training-run noise inside each
+comparison instead of adding it. The three pairs show whether the difference
+repeats. This is why the CHECK asks for every seed, not for an average
+(section 5).
+
+**The other three policies are twins of `random` too.** `mass`, `friction` and `kp`
+each keep one of `random`'s three ranges and hold the other two at nominal. The
+setup is otherwise identical, including the identical pushes. Compared with
+`nominal_sK`, each one says which randomisation buys what (section 6). Week 9's
+`PPO nominal` / `PPO random` are a reference only, not part of the twin: they were
+trained on another machine with 16 environments.
 
 ## 4. The results
 

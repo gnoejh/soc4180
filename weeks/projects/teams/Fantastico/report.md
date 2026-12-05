@@ -3,16 +3,15 @@
 **Team:** Fantastico · **Members:** Arman Mannapov (A), Maxkamov Shoxrux (B), Muhammad (C),
 <name of D> · **Catalogue entry:** P8 · **Proposal and prediction:** 2026-12-04
 
-> **Для команды (удалить перед сдачей).** Кто пишет что, по `ROLES.md`: A — §1, §5, §7,
-> Appendix, «Sources and AI», сборка; B — §2-3; C — §4; D — §6. Каждый пишет только под
-> своим заголовком, перед push делает `git pull --rebase`. Каждое число берётся из
-> `results*.csv`; падения сравниваются по порогам и счётчикам, а не по секундам.
-> **Осталось A после оценки C:** вставить строки CHECK в §5, проверить каждое число отчёта
-> по csv, убрать строки «(пишет …)» и этот блок.
+> **Для команды (удалить перед сдачей).** §1-5, §7, Appendix и «Sources and AI» собраны;
+> каждое число в них сверено с `results*.csv`, `logs/` и `checkpoints/*.csv`.
+> **Осталось D:** §6 (под строкой «(пишет D)»), две строки Appendix с `<D>` (why_mass,
+> демо), своё имя в шапке. **Осталось A после D:** сверить числа §6 с `results_mass.csv`,
+> при необходимости поправить §7, убрать этот блок и строку «(пишет D)».
 
 ## 1. The question and the prediction
 
-*(пишет A)* Copied exactly as dated in `proposal.md` (2026-12-04). The question did not
+Copied exactly as dated in `proposal.md` (2026-12-04). The question did not
 change.
 
 **The question.** In which test worlds does the PPO push-recovery policy trained with
@@ -48,8 +47,6 @@ episodes, per policy and per test world.
 > (`checkpoints/*.csv`).
 
 ## 2. The setup
-
-*(пишет B — Shoxrux)*
 
 **The robot and the task.** The Unitree G1 humanoid (MuJoCo Menagerie) in the course's
 `soc4180.envs.G1PushEnv`. Every episode starts in a bent-knee crouch (each leg joint
@@ -136,8 +133,6 @@ in the same five test worlds (section 4).
 
 ## 3. The twin
 
-*(пишет B — Shoxrux)*
-
 **`PPO random_sK` against `PPO nominal_sK`, for each seed K = 0, 1, 2.** Within a
 pair, everything is the same:
 - the environment code, observation, action and reward;
@@ -173,8 +168,6 @@ setup is otherwise identical, including the identical pushes. Compared with
 trained on another machine with 16 environments.
 
 ## 4. The results
-
-*(пишет C — Muhammad)*
 
 **Where the numbers come from.** One run of `run_all.py --eval-only` on 2026-12-04
 (Windows 11, Intel Core i5-13420H, 8 cores / 12 threads, 16 GB; 3 evaluation processes
@@ -313,27 +306,6 @@ randomisation look useless (`project.py`, TRAP). Neither changes the main answer
 test direction shows random_sK consistently 20 N above nominal_sK, and every direction
 shows random's advantage at +25 kg with no or small pushes.
 
-### 4.7 For §5: the CHECK lines as printed (`logs/evaluate.log`)
-
-```text
-seed 0  nominal                PPO random_s0 80 N   PPO nominal_s0 60 N   ok
-seed 0  heavy (+15 kg)         PPO random_s0 80 N   PPO nominal_s0 100 N   NOT
-seed 0  ice (friction 0.2)     PPO random_s0 100 N   PPO nominal_s0 80 N   ok
-seed 0  weak servos (kp 0.6)   PPO random_s0 80 N   PPO nominal_s0 60 N   ok
-
-seed 1  nominal                PPO random_s1 80 N   PPO nominal_s1 60 N   ok
-seed 1  heavy (+15 kg)         PPO random_s1 100 N   PPO nominal_s1 80 N   ok
-seed 1  ice (friction 0.2)     PPO random_s1 80 N   PPO nominal_s1 80 N   NOT
-seed 1  weak servos (kp 0.6)   PPO random_s1 80 N   PPO nominal_s1 60 N   ok
-
-seed 2  nominal                PPO random_s2 60 N   PPO nominal_s2 80 N   NOT
-seed 2  heavy (+15 kg)         PPO random_s2 80 N   PPO nominal_s2 100 N   NOT
-seed 2  ice (friction 0.2)     PPO random_s2 80 N   PPO nominal_s2 100 N   NOT
-seed 2  weak servos (kp 0.6)   PPO random_s2 0 N   PPO nominal_s2 60 N   NOT
-
-CHECK FAIL  (rule: for every seed in [0, 1, 2], PPO random_sK's threshold >= PPO nominal_sK's + 20 N in nominal, heavy (+15 kg), ice (friction 0.2), weak servos (kp 0.6); a force stands if >= 80% of 10 episodes stand)
-```
-
 **In one sentence:** the CHECK fails, 6 of 12; retrained with three seeds, domain
 randomisation gives no consistent 20 N gain against a sideways shove in the nominal,
 +15 kg, ice or weak-servo worlds, and its one clear benefit is that it still stands
@@ -341,7 +313,7 @@ with +25 kg, where two of three nominal policies fall without being pushed.
 
 ## 5. The check
 
-*(пишет A)* **The rule, as committed before any evaluation** (commit `cb02008`,
+**The rule, as committed before any evaluation** (commit `cb02008`,
 2026-12-04 22:32 +0500; `git log` is the evidence):
 
 > PASS if, for every training seed K in 0, 1, 2, PPO random_sK's threshold is >= PPO
@@ -364,15 +336,53 @@ Why the rule looks like this:
 - **+25 kg is not in the rule**, because the prediction says there is no gap there. Its
   thresholds are still printed in §4.
 
-**What the script printed** (`logs/evaluate.log`, the comparison lines and the last line):
+**What the script printed** (`logs/evaluate.log`: the 12 comparison lines and the last
+line, copied as printed):
 
 ```text
-<вставить из logs/evaluate.log: 12 строк "seed K  <world> ... ok/NOT" и последнюю строку "CHECK PASS/FAIL (rule: ...)">
+seed 0  nominal                PPO random_s0 80 N   PPO nominal_s0 60 N   ok
+seed 0  heavy (+15 kg)         PPO random_s0 80 N   PPO nominal_s0 100 N   NOT
+seed 0  ice (friction 0.2)     PPO random_s0 100 N   PPO nominal_s0 80 N   ok
+seed 0  weak servos (kp 0.6)   PPO random_s0 80 N   PPO nominal_s0 60 N   ok
+
+seed 1  nominal                PPO random_s1 80 N   PPO nominal_s1 60 N   ok
+seed 1  heavy (+15 kg)         PPO random_s1 100 N   PPO nominal_s1 80 N   ok
+seed 1  ice (friction 0.2)     PPO random_s1 80 N   PPO nominal_s1 80 N   NOT
+seed 1  weak servos (kp 0.6)   PPO random_s1 80 N   PPO nominal_s1 60 N   ok
+
+seed 2  nominal                PPO random_s2 60 N   PPO nominal_s2 80 N   NOT
+seed 2  heavy (+15 kg)         PPO random_s2 80 N   PPO nominal_s2 100 N   NOT
+seed 2  ice (friction 0.2)     PPO random_s2 80 N   PPO nominal_s2 100 N   NOT
+seed 2  weak servos (kp 0.6)   PPO random_s2 0 N   PPO nominal_s2 60 N   NOT
+
+CHECK FAIL  (rule: for every seed in [0, 1, 2], PPO random_sK's threshold >= PPO nominal_sK's + 20 N in nominal, heavy (+15 kg), ice (friction 0.2), weak servos (kp 0.6); a force stands if >= 80% of 10 episodes stand)
 ```
 
-**Verdict:** <PASS / FAIL>. <Одна-две фразы: какие сравнения не выполнились (seed, мир,
-пороги из таблицы C). FAIL пишем как FAIL; объяснение — в §6 у D, с прогоном, который его
-проверил.>
+**Verdict: FAIL. 6 of the 12 comparisons hold.**
+
+- **Seed 2 fails in all four worlds.** `random_s2` is 20 N below `nominal_s2` in the
+  nominal world, with +15 kg and on ice (60 against 80 N, 80 against 100 N, 80 against
+  100 N). With weak servos it has 0 N against 60 N.
+- **Seed 0 fails with +15 kg** (80 against 100 N).
+- **Seed 1 ties on ice** (80 = 80 N).
+- **The six that hold** hold by exactly one grid step, +20 N, and none by more.
+
+**The parts of the prediction outside the rule**, checked against the same table (§4.1,
+§4.2):
+
+- *"The largest gap, about 40 N, with +15 kg."* **Wrong.** The three gaps are -20, +20
+  and -20 N. Pooled over the seeds, at 100 N nominal stands 24/30 and random 13/30.
+- *"With +25 kg the gap is below 20 N, because both fall at low forces."* **Half right.**
+  - Seed 2 shows no gap (80 = 80 N).
+  - From 80 N up, both policies are weak (pooled at 80 N: random 15/30, nominal 10/30).
+  - But `nominal_s0` and `nominal_s1` fall with no push at all (0/10, no threshold),
+    while `random_s0` and `random_s1` hold 60 N. That is the clearest difference in the
+    whole table, and it is in the world where we predicted none.
+
+We made the prediction from week 9's single pair. Re-measured here, that pair still shows
++20 N in the nominal world and +40 N with +15 kg (§4.4). With three retrained seeds per
+policy, though, a threshold moves by 20 N from one seed to the next (§4.3), and 20 N is
+exactly the gap we predicted. The FAIL stands as a FAIL. Section 6 asks why.
 
 ## 6. Why
 
@@ -385,26 +395,38 @@ a run behind it, a claim is labelled a hypothesis.
 
 ## 7. What we would run next
 
-*(пишет A; проверить после результатов C, что эти шаги всё ещё логичны)*
+The CHECK failed because the gap we predicted, +20 N or one grid step, is the same size
+as the spread between training seeds (§4.3). The first experiment asks whether a smaller
+gap is hiding under that noise. The second acts on the one clear effect we found, at
++25 kg.
 
-1. **Widen the mass range to the test world.** Train `random` again with the torso mass
-   drawn from -5..+25 kg instead of -5..+10 kg (friction and kp ranges, 3 M steps and
-   seeds 0-2 unchanged), and test it on the same grid against today's `random_sK`.
-   *Prediction:* with +25 kg its threshold is at least 20 N higher in every seed, and in
-   the nominal world it is at most 20 N lower. *Reason:* a range that contains the test
-   world covers the case that is now beyond the edge, and a wider range asks one blind
-   response to cover more bodies, which can cost a little in the middle.
-2. **Let the policy infer the world it is in.** Give the random policy its last 5
-   observations instead of one (5 x 42 numbers; the same training otherwise). *Prediction:*
-   at least 20 N more than today's `random_sK` with +15 kg and on ice, in every seed, and
-   no change in the nominal world. *Reason:* one frame cannot show mass or friction, but
-   a few frames show how the body answers its own action: a heavier torso accelerates
-   less, and a sliding foot moves where it should not. The policy could then adapt
-   instead of using one response for every world.
+1. **Ten seeds and a 10 N grid, the same twin.**
+   - *The run.* Train `nominal` and `random` with seven more seeds, 3-9, and change
+     nothing else. That is 14 policies, about 75 min on the team Mac at 5.1-5.5 min
+     each. Test all ten pairs with forces from 60 to 140 N in 10 N steps, 10 episodes
+     per cell.
+   - *Prediction.* The median gap random_sK - nominal_sK over the ten seeds is 0 N
+     (within ±10 N) in the nominal world and on ice, and at most 0 N with +15 kg. With
+     weak servos (kp 0.6) the gap is at least +20 N in at least 7 of the 10 seeds.
+   - *Reason.* Today's pooled counts are within 4 of 30 episodes at every force in the
+     nominal world and on ice. With +15 kg nominal is ahead (24/30 against 13/30 at
+     100 N). With weak servos random is ahead at 80 N, 20/30 against 1/30, but one
+     random seed of three (`random_s2`) already falls at 60 N.
+2. **Widen the mass range to the +25 kg world.**
+   - *The run.* Train `random` again with the torso mass drawn from -5..+25 kg instead
+     of -5..+10 kg. Keep the friction and kp ranges, the 3 M steps and seeds 0-2. Test
+     it on the same grid against today's `random_sK`.
+   - *Prediction.* With +25 kg its threshold is at least 20 N higher in every seed
+     (today 60, 60 and 80 N). In the nominal world it is at most 20 N lower (today 80,
+     80 and 60 N).
+   - *Reason.* +25 kg is where today's random policies clearly beat nominal, but only up
+     to 60 N: unpushed they stand 30/30, at 80 N only 15/30. Training on that body
+     should move the force at which they fall. A wider range also asks one blind
+     response to fit more bodies, and that can cost a little in the nominal world.
 
 ## Appendix: reproduce
 
-*(пишет A)* All commands run from the repository root, branch `fantastico`, after
+All commands run from the repository root, branch `fantastico`, after
 `uv sync --extra rl` (Python 3.12; `uv.lock` pins mujoco 3.12.0, torch 2.14.0,
 stable-baselines3 2.9.0, gymnasium 1.3.0). On Windows use `.venv\Scripts\python.exe`.
 
@@ -412,7 +434,7 @@ stable-baselines3 2.9.0, gymnasium 1.3.0). On Windows use `.venv\Scripts\python.
 | --- | --- | --- |
 | train the 15 policies (5 worlds x seeds 0-2) | `caffeinate -i .venv/bin/python weeks/projects/teams/Fantastico/run_all.py --train-only --seeds 0 1 2` | 5.1-5.5 min per policy, 78.9 min in all (`checkpoints/*.csv`); team Mac, 12 cores, 24 GB, 8 environments (`logs/train_*.log`), 2026-12-04 |
 | **regenerate `results.csv`**, the table and `CHECK` | `.venv/bin/python weeks/projects/teams/Fantastico/run_all.py --eval-only` | 5,400 episodes in 296 s (6.6 min with setup); Windows 11, i5-13420H, 8 cores / 12 threads, 16 GB, 3 processes (`logs/evaluate.log`), 2026-12-04 |
-| pushes from behind | `.venv/bin/python weeks/projects/teams/Fantastico/project.py --no-viewer --direction 0 --out weeks/projects/teams/Fantastico/results_back.csv` | 5,400 episodes in 208 s, same machine (`logs/evaluate_back.log`), 2026-12-04 |
+| pushes from behind | `.venv/bin/python weeks/projects/teams/Fantastico/project.py --no-viewer --direction 0 --out weeks/projects/teams/Fantastico/results_back.csv` | 5,400 episodes in 208 s, same machine, 4 processes (`logs/evaluate_back.log`), 2026-12-04 |
 | pushes in a random direction | `.venv/bin/python weeks/projects/teams/Fantastico/project.py --no-viewer --any-direction --out weeks/projects/teams/Fantastico/results_any.csv` | 5,400 episodes in 212 s, same machine, 4 processes (`logs/evaluate_any.log`), 2026-12-04 |
 | §4's tables and figures | `.venv/bin/python weeks/projects/teams/Fantastico/plot.py` (add `--csv results_back.csv --png thresholds_back.png`, or `_any`, for the extra tests) | a few seconds; reads the csv only (`logs/plot*.log`) |
 | why: the mass sweep | `.venv/bin/python weeks/projects/teams/Fantastico/why_mass.py` | <D> |
@@ -423,8 +445,6 @@ so the evaluation needs no training. Falls are chaotic: another machine can move
 threshold that sits on a grid step, so compare margins, not the third decimal.
 
 ## Sources and AI
-
-*(пишет A)*
 
 - **Course code we started from:** the project template
   `weeks/projects/templates/project_template.py`; week 9's lab

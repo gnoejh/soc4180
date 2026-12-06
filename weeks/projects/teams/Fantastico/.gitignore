@@ -4,5 +4,8 @@ checkpoints/partial/
 # internal team notes: shared in the team chat, not part of the submission
 ROLES.md
 P8_HANDOFF.md
+D_slides_and_answers.md
 # run logs are evidence (the repo root ignores *.log)
 !*.log
+# Office lock files while a document is open
+~$*

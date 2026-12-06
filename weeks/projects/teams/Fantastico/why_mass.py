@@ -11,7 +11,12 @@ the worlds: torso mass +0, 5, 10, 15, 20, 25 kg, friction 1.0, kp 1.0, push side
 Output: results_mass.csv (same columns as results.csv) and a table of thresholds.
 
     python why_mass.py --episodes 1 --forces 0 --out /tmp/mass_test.csv   # code check only
-    python why_mass.py | tee logs/why_mass.log                            # the real run
+    python why_mass.py > logs/why_mass_run.log                            # the real run
+    python why_mass.py --from-csv results_mass.csv > logs/why_mass.log    # reprint the tables, no simulation
+
+Table (b) first took a mean over the seeds that HAVE a threshold and silently dropped the
+seeds with "-" (they fall even with no push), which made weak families look stronger. It now
+prints every seed's threshold ("80/-/60"), and table (c) adds the counts behind the "-".
 """
 from __future__ import annotations
 
@@ -66,8 +71,12 @@ def _fmt(th):
     return "-" if th is None else f"{th}"
 
 
+def _per_seed(rows, w, fam, seeds, episodes):
+    return [threshold(rows, w, f"PPO {fam}_s{s}", episodes) for s in seeds]
+
+
 def report(rows, names, episodes, forces):
-    worlds = list(mass_worlds())
+    worlds = list(dict.fromkeys(r["world"] for r in rows))
     pols = ["hold"] + names
 
     print(f"episodes stood out of {episodes}")
@@ -80,32 +89,52 @@ def report(rows, names, episodes, forces):
                   + f"   {_fmt(threshold(rows, w, p, episodes)):>9}")
         print()
 
-    # (a) gap random_sK - nominal_sK by mass
     seeds = sorted({int(m.group(1)) for n in names if (m := re.fullmatch(r"PPO nominal_s(\d+)", n))})
-    print("(a) threshold gap  random_sK - nominal_sK  (N)")
-    print(f"{'world':14s} " + " ".join(f"{'seed ' + str(s):>8s}" for s in seeds) + f" {'mean':>8s}")
+    k = len(seeds)
+
+    # (a) gap random_sK - nominal_sK, seed by seed. n/a = one side has no threshold ("-").
+    print("(a) threshold gap  random_sK - nominal_sK  (N); n/a = a policy with no threshold")
+    print(f"{'world':14s} " + " ".join(f"{'seed ' + str(s):>8s}" for s in seeds))
     for w in worlds:
         gaps = []
         for s in seeds:
             r_, n_ = (threshold(rows, w, f"PPO {fam}_s{s}", episodes) for fam in ("random", "nominal"))
-            gaps.append(None if r_ is None or n_ is None else r_ - n_)
-        ok = [g for g in gaps if g is not None]
-        mean = f"{sum(ok) / len(ok):8.1f}" if ok else f"{'-':>8s}"
-        print(f"{w:14s} " + " ".join(f"{_fmt(g):>8s}" for g in gaps) + f" {mean}")
+            gaps.append("n/a" if r_ is None or n_ is None else f"{r_ - n_:+d}")
+        print(f"{w:14s} " + " ".join(f"{g:>8s}" for g in gaps))
     print()
 
-    # (b) mean threshold over seeds per policy family
-    print("(b) mean threshold over seeds, by training family (N)")
-    print(f"{'world':14s} {'hold':>7s} " + " ".join(f"{fam:>9s}" for fam in FAMILIES))
+    # (b) the threshold of EVERY seed, by training family. "-" = falls with no push.
+    print("(b) threshold of each seed (s0/s1/s2), N, by training family; '-' = falls with no push")
+    print(f"{'world':14s} {'hold':>5s} " + " ".join(f"{fam:>12s}" for fam in FAMILIES))
     for w in worlds:
-        cells = []
-        for fam in FAMILIES:
-            ths = [threshold(rows, w, f"PPO {fam}_s{s}", episodes) for s in seeds]
-            ths = [t for t in ths if t is not None]
-            cells.append(f"{sum(ths) / len(ths):9.1f}" if ths else f"{'-':>9s}")
-        print(f"{w:14s} {_fmt(threshold(rows, w, 'hold', episodes)):>7s} " + " ".join(cells))
-    print("\nread: (a) does the gap grow with mass? (b) in heavy worlds is mass close to random,\n"
-          "and friction / kp far from it? Use only these numbers (and results.csv) in the report.")
+        cells = ["/".join(_fmt(t) for t in _per_seed(rows, w, fam, seeds, episodes)) for fam in FAMILIES]
+        print(f"{w:14s} {_fmt(threshold(rows, w, 'hold', episodes)):>5s} " + " ".join(f"{c:>12s}" for c in cells))
+    print()
+
+    # (c) the counts behind the "-": pooled over the seeds, with no push and at 60 N
+    for f in [x for x in (0, 60) if x in forces]:
+        print(f"(c) episodes stood out of {episodes * k} ({k} seeds pooled), push {f} N")
+        print(f"{'world':14s} " + " ".join(f"{fam:>9s}" for fam in FAMILIES))
+        for w in worlds:
+            cells = [sum(1 for r in rows if r["world"] == w and r["policy"] == f"PPO {fam}_s{s}"
+                         and r["force_N"] == f and not r["fell"]) for fam in FAMILIES for s in seeds]
+            pooled = [sum(cells[i * k:(i + 1) * k]) for i in range(len(FAMILIES))]
+            print(f"{w:14s} " + " ".join(f"{c:9d}" for c in pooled))
+        print()
+    print("read: (a) does the gap grow with mass, seed by seed? (b) in heavy worlds is mass close to\n"
+          "random, and friction / kp far from it? (c) how many episodes stand where a policy has no\n"
+          "threshold. Use only these numbers (and results.csv) in the report.")
+
+
+def read_rows(path):
+    """results_mass.csv -> rows in the types project.threshold() expects."""
+    with open(path, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    for r in rows:
+        r["force_N"] = int(float(r["force_N"]))
+        r["episode"] = int(r["episode"])
+        r["fell"] = int(r["fell"])
+    return rows
 
 
 def main(argv=None) -> int:
@@ -115,7 +144,20 @@ def main(argv=None) -> int:
     ap.add_argument("--jobs", type=int, default=0, help="worker processes (0: as many as fit in memory)")
     ap.add_argument("--out", default=str(HERE / "results_mass.csv"))
     ap.add_argument("--checkpoints", default=str(HERE / "checkpoints"))
+    ap.add_argument("--from-csv", default=None, metavar="CSV",
+                    help="no simulation: reprint the tables from an existing results_mass.csv")
     args = ap.parse_args(argv)
+
+    if args.from_csv:
+        rows = read_rows(args.from_csv)
+        names = [n for n in dict.fromkeys(r["policy"] for r in rows) if n != "hold"]
+        episodes = max(r["episode"] for r in rows) + 1
+        forces = sorted({r["force_N"] for r in rows})
+        print(f"tables reprinted from {pathlib.Path(args.from_csv).name} ({len(rows)} episodes, "
+              f"{episodes} per cell); no simulation was run")
+        print(f"a force stands if >= {STAND_FRACTION:.0%} of the episodes stand\n")
+        report(rows, names, episodes, forces)
+        return 0
     forces = [int(f) if float(f).is_integer() else f for f in args.forces]
 
     files = policy_files(args.checkpoints)

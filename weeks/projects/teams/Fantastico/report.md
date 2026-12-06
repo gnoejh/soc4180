@@ -1,7 +1,7 @@
 # P8 report: learned push recovery, which randomisation helps
 
 **Team:** Fantastico · **Members:** Arman Mannapov (A), Maxkamov Shoxrux (B), Muhammad (C),
-<name of D> · **Catalogue entry:** P8 · **Proposal and prediction:** 2026-12-04
+Arjin (D) · **Catalogue entry:** P8 · **Proposal and prediction:** 2026-12-04
 
 > **Для команды (удалить перед сдачей).** §1-5, §7, Appendix и «Sources and AI» собраны;
 > каждое число в них сверено с `results*.csv`, `logs/` и `checkpoints/*.csv`.
@@ -386,12 +386,112 @@ exactly the gap we predicted. The FAIL stands as a FAIL. Section 6 asks why.
 
 ## 6. Why
 
-*(пишет D)* The hypothesis (the policy cannot see mass, so random learned one "blind"
-response; nominal is fitted to one mass), the run that tested it (`why_mass.py`:
-torso mass 0, +5, ..., +25 kg -> `results_mass.csv`, `logs/why_mass.log`), and the
-result: does the gap random_sK - nominal_sK grow with mass in every seed; in the heavy
-worlds is `mass_sK` close to `random_sK` while `friction_sK` and `kp_sK` are not. Without
-a run behind it, a claim is labelled a hypothesis.
+*(пишет D)*
+
+**The hypothesis.** The policy sees 42 numbers and never the torso mass, the friction or
+the servo gain (`privileged=False`). So PPO random cannot tell which body it has: it
+learned one "blind" response that has to work for the whole training range (mass
+-5..+10 kg), while PPO nominal is fitted to one body. Two things should follow, and a run
+can check both:
+
+- **(a)** the gap random_sK - nominal_sK grows as the torso gets heavier, in every seed;
+- **(b)** in heavy worlds `mass_sK` (the policy that randomised only the mass) is close to
+  `random_sK` or better, while `friction_sK` and `kp_sK`, which never felt a different
+  mass, are not.
+
+**The run that tested it.** `why_mass.py` is a separate file (`project.py` stays frozen
+with the prediction) and imports its `run_episode()` and `threshold()` unchanged. Six
+worlds that differ in one thing, the torso mass: +0, +5, +10, +15, +20 and +25 kg
+(friction 1.0, kp 1.0). The same 18 policies, the same sideways pushes of 0, 60, ..., 140 N
+and 10 episodes per cell: 6 x 18 x 6 x 10 = **6,480 episodes in 276 s** on 6 processes
+(`logs/why_mass_run.log`), written to `results_mass.csv`. The tables below are printed
+from that csv by `why_mass.py --from-csv` (`logs/why_mass.log`). The run agrees with
+`results.csv`: in the three worlds the two files share (nominal = +0 kg, heavy +15 kg,
+heavy +25 kg) all 3 x 1,080 episodes have the same outcome, stood or fell.
+
+*A correction.* The first printout of the table by policy family (b) averaged only the
+seeds that have a threshold and silently dropped the seeds that fall with no push (the
+"-" cells). At +25 kg it showed nominal at 80 N, but that was `nominal_s2` alone;
+`nominal_s0` and `nominal_s1` have no threshold. Table (b) now lists every seed, and
+`logs/why_mass_run.log` keeps the first printout as it was.
+
+**(a) The gap random_sK - nominal_sK** (N; n/a = nominal has no threshold):
+
+| torso mass | seed 0 | seed 1 | seed 2 |
+| --- | --- | --- | --- |
+| +0 kg | +20 | +20 | -20 |
+| +5 kg | +20 | +20 | -20 |
+| +10 kg | +20 | +20 | -20 |
+| +15 kg | -20 | +20 | -20 |
+| +20 kg | n/a | +20 | -20 |
+| +25 kg | n/a | n/a | +0 |
+
+**(b) The threshold of each seed (s0/s1/s2), N** ("-" = falls even with no push):
+
+| torso mass | nominal | random | mass | friction | kp |
+| --- | --- | --- | --- | --- | --- |
+| +0 kg | 60/60/80 | 80/80/60 | 80/80/80 | 80/80/80 | 80/80/80 |
+| +5 kg | 80/80/80 | 100/100/60 | 100/100/80 | 100/100/80 | 80/80/100 |
+| +10 kg | 80/80/100 | 100/100/80 | 100/100/80 | 100/100/0 | 100/80/100 |
+| +15 kg | 100/80/100 | 80/100/80 | 120/100/100 | 100/100/- | 100/60/100 |
+| +20 kg | -/60/100 | 80/80/80 | 120/100/100 | 80/100/- | 80/0/80 |
+| +25 kg | -/-/80 | 60/60/80 | -/60/80 | 60/0/- | -/-/0 |
+
+**(c) The counts behind the "-"**: episodes that stand with no push, out of 30 (10 episodes
+x 3 seeds pooled):
+
+| torso mass | nominal | random | mass | friction | kp |
+| --- | --- | --- | --- | --- | --- |
+| +15 kg | 28 | 30 | 30 | 25 | 30 |
+| +20 kg | 20 | 30 | 30 | 20 | 30 |
+| +25 kg | 10 | 30 | 26 | 20 | 14 |
+
+**Verdict on (a): not confirmed.** The gap does not grow with mass in any seed. Every
+number in the table is -20, 0 or +20 N, one grid step, and the sign belongs to the seed:
+seed 0 and seed 1 give +20 N and seed 2 gives -20 N at +0, +5 and +10 kg, and with +15 kg
+seed 0 turns to -20 N. No cell is above +20 N. What does grow with mass is something the
+gap cannot show: the nominal policies stop standing at all. Without a push, pooled over the
+seeds, nominal stands 28/30 with +15 kg, 20/30 with +20 kg and 10/30 with +25 kg, while
+random stands 30/30 in all three. This is two seeds out of three, not all: `nominal_s0`
+falls in every unpushed episode with +20 kg, `nominal_s0` and `nominal_s1` with +25 kg,
+and `nominal_s2` stands up to 80 N even with +25 kg. So the claim that nominal is fitted to
+one mass holds from +20 kg up and for two seeds; up to +15 kg nominal handles the extra
+weight about as well as random does (thresholds 100/80/100 against 80/100/80 N).
+
+**Verdict on (b): partly.** `mass_sK` is at or above `random_sK` in all three seeds with
++15 kg (120/100/100 against 80/100/80 N) and with +20 kg (120/100/100 against 80/80/80 N);
+with +25 kg it is not (`mass_s0` has no threshold, `mass_s1` and `mass_s2` tie random at
+60 and 80 N). `friction_sK` and `kp_sK` are *not* far from random with +15 kg (at 100 N in
+two seeds each); they come apart from +20 kg up and with +25 kg: unpushed, pooled,
+random stands 30/30, mass 26/30, friction 20/30, kp 14/30, nominal 10/30. So the
+randomisation that matters for a heavy body is the mass range, as predicted. The
+prediction that `kp` and `friction` are far from random is true only from +20 kg.
+One more thing the table shows: with +15 and +20 kg `mass_sK` is 20-40 N above
+`random_sK` in five of six seed-and-mass cells (the exception is seed 1 with +15 kg:
+100 = 100). A guess for why, **labelled a hypothesis, no run tested it**: `random` also
+has to fit the friction and servo ranges with the same blind response, and that costs it
+some strength with a heavy torso.
+
+**Ice and weak servos** (from `results.csv`, thresholds s0/s1/s2, N):
+
+| test world | nominal | random | friction | kp | mass |
+| --- | --- | --- | --- | --- | --- |
+| ice (friction 0.2) | 80/80/100 | 100/80/80 | 120/100/100 | 100/80/100 | 120/80/80 |
+| weak servos (kp 0.6) | 60/60/60 | 80/80/0 | 80/60/80 | 60/60/60 | 80/80/60 |
+
+On ice `friction_sK` is at or above `nominal_sK` in every seed (+40, +20, 0 N). With
+weak servos the `kp` policies are exactly as strong as nominal (60/60/60 N, gap 0 in all
+seeds): randomising the servo gain bought nothing against weaker servos, while
+`friction_sK` (+20, 0, +20 N) and `mass_sK` (+20, +20, 0 N) did better than it. We have
+not run anything that explains why; that is a hypothesis too.
+
+**What this means for the FAIL (§5).** Mass does not explain it: at no mass does
+random_sK reach +20 N over nominal_sK in all three seeds. The same training world with a
+different seed moves a threshold by 20 N (§4.3), and the sign of the gap in this sweep
+follows the seed, not the mass. What the sweep adds is one thing we can state with counts:
+domain randomisation, and above all its mass range, keeps the robot standing when the
+torso is much heavier than the nominal one. The limits: three seeds, 10 episodes per cell,
+a 20 N grid, and one pushing direction.
 
 ## 7. What we would run next
 
@@ -437,8 +537,8 @@ stable-baselines3 2.9.0, gymnasium 1.3.0). On Windows use `.venv\Scripts\python.
 | pushes from behind | `.venv/bin/python weeks/projects/teams/Fantastico/project.py --no-viewer --direction 0 --out weeks/projects/teams/Fantastico/results_back.csv` | 5,400 episodes in 208 s, same machine, 4 processes (`logs/evaluate_back.log`), 2026-12-04 |
 | pushes in a random direction | `.venv/bin/python weeks/projects/teams/Fantastico/project.py --no-viewer --any-direction --out weeks/projects/teams/Fantastico/results_any.csv` | 5,400 episodes in 212 s, same machine, 4 processes (`logs/evaluate_any.log`), 2026-12-04 |
 | §4's tables and figures | `.venv/bin/python weeks/projects/teams/Fantastico/plot.py` (add `--csv results_back.csv --png thresholds_back.png`, or `_any`, for the extra tests) | a few seconds; reads the csv only (`logs/plot*.log`) |
-| why: the mass sweep | `.venv/bin/python weeks/projects/teams/Fantastico/why_mass.py` | <D> |
-| the demo (replay only, `results.csv` untouched) | `.venv/bin/mjpython weeks/projects/teams/Fantastico/project.py --replay "PPO random_s0" --world "<world>" --force <N>`, then the same with `"PPO nominal_s0"` | <D> |
+| why: the mass sweep | `.venv/bin/python weeks/projects/teams/Fantastico/why_mass.py` (then `... why_mass.py --from-csv weeks/projects/teams/Fantastico/results_mass.csv` reprints the tables without simulating) | 6,480 episodes in 276 s, 6 processes (`logs/why_mass_run.log`); D's laptop, Windows 11; tables in `logs/why_mass.log` |
+| the demo (replay only, `results.csv` untouched) | `.venv/bin/mjpython weeks/projects/teams/Fantastico/project.py --replay "PPO random_s0" --world "weak servos (kp 0.6)" --force 80`, then the same with `"PPO nominal_s0"` | world and force picked from `results.csv` (random_s0 stands 10/10 at 80 N, nominal_s0 1/10; both 10/10 at 60 N); recorded by B on the team Mac |
 
 The trained policies are committed (`checkpoints/push_<world>_s<seed>.zip`, ~575 kB each),
 so the evaluation needs no training. Falls are chaotic: another machine can move a

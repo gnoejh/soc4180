@@ -1,7 +1,5 @@
-mass sweep: 6 worlds x 18 policies x 6 forces x 10 episodes = 6480 episodes, 6 processes, push sideways (90 deg), 0.2 s
+tables reprinted from results_mass.csv (6480 episodes, 10 per cell); no simulation was run
 a force stands if >= 80% of the episodes stand
-
-6480 episodes in 276 s -> C:\Users\arjin\soc4180\weeks\projects\teams\Fantastico\results_mass.csv
 
 episodes stood out of 10
 world          policy               0 N    60 N    80 N   100 N   120 N   140 N   threshold
@@ -119,23 +117,42 @@ mass +25 kg    PPO random_s0         10       9       2       1       0       0 
 mass +25 kg    PPO random_s1         10      10       4       0       0       0          60
 mass +25 kg    PPO random_s2         10      10       9       4       0       0          80
 
-(a) threshold gap  random_sK - nominal_sK  (N)
-world            seed 0   seed 1   seed 2     mean
-mass +0 kg           20       20      -20      6.7
-mass +5 kg           20       20      -20      6.7
-mass +10 kg          20       20      -20      6.7
-mass +15 kg         -20       20      -20     -6.7
-mass +20 kg           -       20      -20      0.0
-mass +25 kg           -        -        0      0.0
+(a) threshold gap  random_sK - nominal_sK  (N); n/a = a policy with no threshold
+world            seed 0   seed 1   seed 2
+mass +0 kg          +20      +20      -20
+mass +5 kg          +20      +20      -20
+mass +10 kg         +20      +20      -20
+mass +15 kg         -20      +20      -20
+mass +20 kg         n/a      +20      -20
+mass +25 kg         n/a      n/a       +0
 
-(b) mean threshold over seeds, by training family (N)
-world             hold   nominal    random      mass  friction        kp
-mass +0 kg          60      66.7      73.3      80.0      80.0      80.0
-mass +5 kg           0      80.0      86.7      93.3      93.3      86.7
-mass +10 kg          -      86.7      93.3      93.3      66.7      93.3
-mass +15 kg          -      93.3      86.7     106.7     100.0      86.7
-mass +20 kg          -      80.0      80.0     106.7      90.0      53.3
-mass +25 kg          -      80.0      66.7      70.0      30.0       0.0
+(b) threshold of each seed (s0/s1/s2), N, by training family; '-' = falls with no push
+world           hold      nominal       random         mass     friction           kp
+mass +0 kg        60     60/60/80     80/80/60     80/80/80     80/80/80     80/80/80
+mass +5 kg         0     80/80/80   100/100/60   100/100/80   100/100/80    80/80/100
+mass +10 kg        -    80/80/100   100/100/80   100/100/80    100/100/0   100/80/100
+mass +15 kg        -   100/80/100    80/100/80  120/100/100    100/100/-   100/60/100
+mass +20 kg        -     -/60/100     80/80/80  120/100/100     80/100/-      80/0/80
+mass +25 kg        -       -/-/80     60/60/80      -/60/80       60/0/-        -/-/0
 
-read: (a) does the gap grow with mass? (b) in heavy worlds is mass close to random,
-and friction / kp far from it? Use only these numbers (and results.csv) in the report.
+(c) episodes stood out of 30 (3 seeds pooled), push 0 N
+world            nominal    random      mass  friction        kp
+mass +0 kg            30        30        30        30        30
+mass +5 kg            30        30        30        30        30
+mass +10 kg           30        30        30        30        30
+mass +15 kg           28        30        30        25        30
+mass +20 kg           20        30        30        20        30
+mass +25 kg           10        30        26        20        14
+
+(c) episodes stood out of 30 (3 seeds pooled), push 60 N
+world            nominal    random      mass  friction        kp
+mass +0 kg            30        30        30        30        30
+mass +5 kg            30        30        30        30        30
+mass +10 kg           30        30        30        21        30
+mass +15 kg           30        30        30        20        30
+mass +20 kg           19        30        30        20        23
+mass +25 kg           10        29        26        16         6
+
+read: (a) does the gap grow with mass, seed by seed? (b) in heavy worlds is mass close to
+random, and friction / kp far from it? (c) how many episodes stand where a policy has no
+threshold. Use only these numbers (and results.csv) in the report.

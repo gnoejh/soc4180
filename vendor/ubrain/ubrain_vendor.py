@@ -85,7 +85,8 @@ def start_body(port: int | None = None, *, viewer: bool = False, echo: bool = Tr
         raise _missing("the G1 body")
     from ubrain.bodies import free_port
     port = port or free_port()
-    cmd = [sys.executable, "-m", "body.bridge", "--port", str(port)]
+    executable = "mjpython" if viewer and sys.platform == "darwin" else sys.executable
+    cmd = [executable, "-m", "body.bridge", "--port", str(port)]
     if viewer:
         cmd.append("--viewer")
     if head_camera:

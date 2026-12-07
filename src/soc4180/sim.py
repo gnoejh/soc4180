@@ -105,5 +105,18 @@ def launch_viewer(model=None, data=None, *, passive: bool = False, key_callback=
         mujoco.mj_forward(model, data)
 
     if passive:
-        return mujoco.viewer.launch_passive(model, data, key_callback=key_callback)
+        # On macOS (mjpython) a closed viewer is torn down asynchronously on the UI
+        # thread, so reopening at once -- as the graded games do when a problem
+        # brings a different model -- raises "another MuJoCo viewer is already
+        # open". Wait for the old window to go, for up to 5 s.
+        import time
+
+        deadline = time.monotonic() + 5.0
+        while True:
+            try:
+                return mujoco.viewer.launch_passive(model, data, key_callback=key_callback)
+            except RuntimeError as err:
+                if "already open" not in str(err) or time.monotonic() > deadline:
+                    raise
+                time.sleep(0.05)
     return mujoco.viewer.launch(model, data)

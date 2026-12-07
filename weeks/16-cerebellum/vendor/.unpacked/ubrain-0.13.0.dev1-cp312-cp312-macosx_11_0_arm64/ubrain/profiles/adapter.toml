@@ -1,0 +1,42 @@
+# The adapter: the walker that also adapts its walk. A sustained push
+# fixed to the pelvis heading turns the walking body; the cerebellum learns a
+# counter-turn on the yaw-rate command from the sensed turn (the torso gyro's z, its
+# climbing fibre). When the push stops, the learned counter-turn is the after-effect.
+# Two learning rates with retention (Smith 2006) give savings and spontaneous
+# recovery; one rate gives neither (the two-rate adaptation law). The walker's two regions are
+# unchanged: with no correction learned, this is the walker tick for tick.
+#
+# `clamp` is the APPLICATION's channel (the experimenter's error clamp, a flag:
+# Manifest.with_channels(Channel("clamp", "flag"))); absent from the senses, it is
+# down and the cerebellum learns.
+
+[brain]
+name = "adapter"
+contract = "1.0"
+
+[regions."cerebellum.forward"]     # as the walker
+d_g = 2048
+s = 128
+eta = 0.5
+
+[regions."cerebellum.brace"]
+tau = 0.9
+eta = 0.3
+
+[regions."cerebellum.adapt"]       # two rates, the measured constants per tick (40 ticks a stride):
+arm = "dual"                       # b_f 0.007, a_f 0.9^(1/40), b_s 0.0008, a_s 0.995^(1/40)
+                                   # ("single": one rate, eta 0.005); axis 2 is the G1's
+                                   # gyro z in proprio, slot 2 the walk's yaw rate
+
+[inputs]
+"cerebellum.forward.proprio" = "proprio"
+"cerebellum.forward.command" = "goal"      # the efference copy: the goal, as the walker
+                                           # (the adaptation was measured without a forward model)
+"cerebellum.brace.proprio" = "proprio"
+"cerebellum.brace.cue" = "tone"
+"cerebellum.adapt.proprio" = "proprio"     # the sensed turn after last tick's command
+"cerebellum.adapt.clamp" = "clamp"
+
+[outputs]
+walk = "goal + cerebellum.brace + cerebellum.adapt"   # the goal, the counter-move, the counter-turn
+offsets = "zero"

@@ -1,0 +1,35 @@
+# The explorer: the walker that also remembers what it sees. A legged body with a
+# head camera; a plugged-in vision codec (CLIP) turns what the camera looks at into
+# codes, and the hippocampus writes them into one episode as it walks, slot by slot;
+# a cue recalls a slot. The walker's two cerebellar regions are unchanged.
+
+[brain]
+name = "explorer"
+contract = "1.0"
+
+[regions."cerebellum.forward"]     # as the walker
+d_g = 2048
+s = 128
+eta = 0.5
+
+[regions."cerebellum.brace"]
+tau = 0.9
+eta = 0.3
+
+[regions."hippocampus.episode"]
+slots = 64
+
+[inputs]
+"cerebellum.forward.proprio" = "proprio"
+"cerebellum.forward.command" = "goal"
+"cerebellum.brace.proprio" = "proprio"
+"cerebellum.brace.cue" = "tone"
+"hippocampus.episode.item" = "camera"          # a codec channel: plug CLIP in
+"hippocampus.episode.recall" = "recall"        # the app's cue
+"hippocampus.episode.boundary" = "boundary"
+
+[outputs]
+walk = "goal + cerebellum.brace"
+offsets = "zero"
+memory = "hippocampus.episode.recalled"
+remembered = "hippocampus.episode.index"

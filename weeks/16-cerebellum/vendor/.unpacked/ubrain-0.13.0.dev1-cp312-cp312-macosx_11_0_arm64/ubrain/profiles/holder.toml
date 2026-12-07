@@ -1,0 +1,30 @@
+# The holder: a body with a plugged-in sense whose items are HELD in working memory
+# -- the prefrontal active buffer, persistent activity -- and recalled by position on
+# a cue. Each item seen is bound to its position's role and added to one decaying
+# vector; with no CA3 behind it, the buffer holds about seven items at a plausible
+# decay (working memory's count law, on the event clock). On an idle event the
+# buffer rehearses its schedule's next item; rehearsal changes WHICH items are held,
+# never how many (the rehearsal law: a full cycle restores the presentation's profile).
+# A clear event starts a new list.
+
+[brain]
+name = "holder"
+contract = "1.0"
+
+[regions."prefrontal.buffer"]   # the measured working-memory decay and rehearsal setting
+gamma_m = 0.75                  # per WRITE event (a presentation or a rehearsal), not per tick:
+eta = 1.0                       # a tick that writes nothing does not age the buffer
+slots = 16                      # positions (roles); an item past the last is dropped
+schedule = "cycle"              # none, cycle, oldest, newest, random (the measured schedules)
+n_rehearse = 16                 # idle rehearsals per list, then the schedule is spent
+m = 3                           # the oldest/newest schedules' item count
+
+[inputs]
+"prefrontal.buffer.item" = "camera"          # a codec channel: plug a Sense in
+"prefrontal.buffer.recall" = "recall"        # an event: which position to recall (0 the first)
+"prefrontal.buffer.idle" = "idle"            # an event: a free moment, rehearse
+"prefrontal.buffer.clear" = "clear"          # an event: the list ends
+
+[outputs]
+memory = "prefrontal.buffer.recalled"        # the recalled code
+remembered = "prefrontal.buffer.index"       # which vocabulary item it is

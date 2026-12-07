@@ -100,6 +100,10 @@ SERVOS = [
     ("double stiffness",               2.0, 1.0, None),
     ("quarter damping",                1.0, 0.25, None),
     # add your own below
+    ("kp x 0.9", 0.9, 1.0, None), # fall after 3.34 seconds PD, 3.34 P, 1.16 PI, 3.34 PID, 1.01 D
+    ("kp x 0.8", 0.8, 1.0, None), # fall after 2.81 seconds PD, 2.81 P, 2.28 PI, 2.81 PID, 2.81 D
+    ("kp x 0.7", 0.7, 1.0, None), # fall after 2.50 seconds PD, 2.39 P, 2.64 PI, 2.76 PID, 2.65 D
+    
 ]
 
 # TO DO (experiment 5): set SERVO_HZ = 500, run, press H, and explain what you

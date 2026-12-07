@@ -1,0 +1,28 @@
+# The walker: a legged body under a frozen gait (the Unitree G1 in MuJoCo).
+# The cerebellum predicts its body each tick, and learns to brace against a cued
+# push.
+
+[brain]
+name = "walker"
+contract = "1.0"
+
+[regions."cerebellum.forward"]     # the best measured setting: kWTA, d_g 2048, eta 1/2
+d_g = 2048
+s = 128
+eta = 0.5
+
+[regions."cerebellum.brace"]       # the best measured trace
+tau = 0.9
+eta = 0.3
+
+[inputs]
+"cerebellum.forward.proprio" = "proprio"
+"cerebellum.forward.command" = "goal"      # the efference copy: the command before the
+                                           # counter-move (the goal, as the forward model
+                                           # was measured)
+"cerebellum.brace.proprio" = "proprio"
+"cerebellum.brace.cue" = "tone"
+
+[outputs]
+walk = "goal + cerebellum.brace"           # the goal from outside, plus the timed counter-move
+offsets = "zero"                           # the joint channel: unused (the gait corrects it away)

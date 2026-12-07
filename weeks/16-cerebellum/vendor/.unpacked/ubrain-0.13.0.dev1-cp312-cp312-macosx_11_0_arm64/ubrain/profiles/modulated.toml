@@ -1,0 +1,95 @@
+# The modulated brain: the hubs on a brain that notices, remembers and chooses. Nothing
+# here is new machinery: each neuromodulator is ONE SCALAR on a knob an existing region
+# already has, and the thalamus is a gate on a route.
+#
+# - The thalamus relays R incoming streams (`routes`, one workspace code per route) to a
+#   shared bus, opening a route only when its content matches the goal held elsewhere
+#   (the relay's gate). Gating removes the crosstalk of irrelevant routes and risks
+#   closing the target's own: it pays with many routes and a goal that matches, and
+#   costs with few routes or a goal that barely matches (the relay's law).
+# - Noradrenaline sets the salience gate's criterion from the recent rate of JUDGED
+#   surprise: the threshold that errs least at that rate, for the world the gate judges
+#   (M known codes, repeats at noise sigma; exact). Slow adaptation pays after the
+#   novelty rate changes; on a stationary stream it costs a little; and fast adaptation
+#   RUNS AWAY -- the level counts surprise its own threshold decides -- to judging
+#   nothing novel (noradrenaline's law). Hence eta 0.02, not 0.1.
+# - Acetylcholine splits each event's plasticity in the cortex: novel items encoded at
+#   a = 0.8, one earlier experience replayed at 0.2 on every event -- graded, where the
+#   binary mode switch (arm = "binary", idle = modes.controller.idle) encodes nothing
+#   when idle and replays only then; graded recalls both recent and older experience
+#   better wherever the two differ (acetylcholine's law).
+# - Serotonin is the striatum's patience: a choice's eligibility decays by
+#   exp(-1/tau_hat) per tick until its outcome, tau_hat the running mean time between
+#   decisions. Less patience moves choice toward small-soon rewards by the race's fixed
+#   point; scaling patience to the usual trial time pays where the option it moves
+#   toward is the better one and costs where it turns impulsive (serotonin's law).
+#
+# The gate judges against a KNOWN set (`known`, taught by the body, never judged;
+# remember = false), the world the noradrenaline criterion is certified in; the
+# criterion's d is the camera sense's workspace width and must match it. Dopamine is
+# the striatum's own reward-prediction error, as before.
+
+[brain]
+name = "modulated"
+contract = "1.0"
+
+[regions."thalamus.relay"]
+routes = 4                      # R streams arrive as a 4 x d batch (one workspace code per route)
+alpha = 0.05                    # an unrelated route slips through with probability 0.05 (the null's quantile)
+
+[regions."neuromodulator.noradrenaline"]   # before the gate: its level is read this tick
+d = 256                         # the camera sense's workspace width
+M = 64                          # known codes the gate judges against
+sigma = 3.0                     # the noise a familiar thing is seen again under (the first measured setting)
+eta = 0.02                      # slow: pays after a change, never runs away (0: a fixed criterion)
+level = 0.1                     # the novelty rate the world had
+
+[regions."salience.gate"]
+remember = false                # judged against the known set only
+alpha = 0.05                    # the threshold until noradrenaline sets it (it does, every tick)
+
+[regions."modes.controller"]
+arm = "triangle"                # a novel item is a demand: plan iff one is pending
+k = 4
+
+[regions."neuromodulator.acetylcholine"]   # before the cortex
+arm = "graded"
+idle_p = 0.2                    # the tonic level a = 1 - idle_p = 0.8, the busy fraction
+
+[regions."cortex.store"]
+gamma = 0.94                    # per event (the slower measured decay): right when one tick is one
+                                # event; a body ticking at 50 Hz wants gamma near 1 (rememberer)
+
+[regions."neuromodulator.serotonin"]       # before the striatum
+tau = 4.0                       # the usual time between decisions to start from (ticks)
+kappa = 0.02                    # how fast it follows the time decisions actually take (0: fixed)
+
+[regions."basal_ganglia.striatum"]
+eta = 0.1
+q0 = 0.5
+
+[inputs]
+"thalamus.relay.routes" = "routes"                      # R workspace codes, one per route
+"thalamus.relay.goal" = "goal"                          # the goal the routes are matched to
+"thalamus.relay.read" = "attend"                        # an event: which route to read off the bus
+"neuromodulator.noradrenaline.novel" = "salience.gate.novel"       # last tick's verdict (recurrent)
+"neuromodulator.noradrenaline.novelty" = "salience.gate.novelty"   # ... and whether an item arrived
+"salience.gate.item" = "camera"                         # a codec channel: plug a Sense in
+"salience.gate.know" = "known"                          # codes taught as familiar
+"salience.gate.theta" = "neuromodulator.noradrenaline.theta"
+"modes.controller.novel" = "salience.gate.novel"
+"cortex.store.item" = "salience.gate.passed"            # novel items, encoded at a
+"cortex.store.encoding" = "neuromodulator.acetylcholine.level"
+"cortex.store.recall" = "recollect"                     # an event: which encoded memory
+"neuromodulator.serotonin.state" = "situation"          # a decision: the time since the last one
+"basal_ganglia.striatum.state" = "situation"
+"basal_ganglia.striatum.reward" = "reward"
+"basal_ganglia.striatum.patience" = "neuromodulator.serotonin.patience"
+
+[outputs]
+workspace = "thalamus.relay.bus"
+attended = "thalamus.relay.read"
+recollection = "cortex.store.recalled"
+recollected = "cortex.store.index"
+mode = "modes.controller.mode"
+action = "basal_ganglia.striatum.choice"

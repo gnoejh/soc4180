@@ -1,0 +1,151 @@
+Metadata-Version: 2.4
+Name: ubrain
+Version: 0.13.0.dev1
+Summary: Untrained Brain: a modality-general brain that learns from experience by local plasticity, for any body
+License: LicenseRef-ubrain-binary
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+License-File: LICENSE-BINARY
+License-File: NOTICE
+Requires-Dist: numpy>=1.26
+Provides-Extra: vision
+Requires-Dist: torch>=2.4; extra == "vision"
+Requires-Dist: transformers>=4.40; extra == "vision"
+Requires-Dist: pillow>=10; extra == "vision"
+Requires-Dist: huggingface-hub>=0.24; extra == "vision"
+Provides-Extra: speech
+Provides-Extra: video
+Requires-Dist: imageio[ffmpeg]>=2.30; extra == "video"
+Provides-Extra: plot
+Requires-Dist: matplotlib>=3.8; extra == "plot"
+Provides-Extra: game
+Requires-Dist: gymnasium==1.1.1; extra == "game"
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: license
+Dynamic: license-file
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# ubrain: Untrained Brain
+
+**Never trained, always learning.**
+
+A brain you can run on a laptop. It learns from experience by local plasticity, as
+synapses do: one-shot memories, values learned from reward, a cerebellum that
+learns its body. No pre-training, no gradient descent, no dataset. Plug in any
+trained AI model (CLIP, a language model) as its senses, and any body (a simulated
+humanoid robot, a Gymnasium game) as its interface.
+
+Every behaviour of the brain follows a law written down before it was measured,
+and ubrain can tell you, before you run it, what the brain will do with your
+model's codes: a **certificate**.
+
+## Five minutes to a learning brain
+
+```bash
+git clone https://github.com/untrained-brain/ubrain
+cd ubrain
+uv run examples/01_bandit.py        # the striatum learns which action pays
+uv run examples/02_memory.py        # an episode in the hippocampus, against its certificate
+uv run --extra game examples/04_blackjack.py   # the same brain plays Blackjack
+```
+
+([uv](https://docs.astral.sh/uv/) installs Python and the dependencies for you; numpy is the
+only one.)
+
+| example | what you see | needs |
+|---|---|---|
+| `check_setup.py` | is this computer ready for the robot labs? (2 minutes) | the body |
+| `01_bandit.py` | values learned from reward; choice that *matches* payoffs, as animals' does | nothing |
+| `02_memory.py` | one-shot memory of an episode; recall falls with load exactly as certified | nothing |
+| `03_clip_words.py` | CLIP plugged in as a sense: the brain hears a sentence and recalls it | `--extra vision`, the CLIP weights |
+| `04_blackjack.py` | a Gymnasium game as the body: the striatum and the hippocampal store learn Blackjack (about a minute) | `--extra game` |
+| `05_frozenlake.py` | the same brain on FrozenLake, and where a one-step learning rule stops | `--extra game` |
+| `g1_walker.py` | the brain in a Unitree G1 humanoid: it walks, predicts its body, learns to brace | the body |
+| `lab_cerebellum.py` | change the G1's cerebellum (sparseness, learning rates, the tone's trace) and measure it | the body |
+| `g1_bracing.py` | a tone, then a push: muted it falls every time; braced, the cerebellum learns to stay up | the body |
+| `g1_explorer.py` | the G1 walks past a gallery of photos and remembers what it saw | the body, `--extra vision`, the CLIP weights |
+
+The examples marked "nothing" or `--extra game` run headless on any laptop. "The body" means
+the robot, set up once (below); the robot examples take `--headless` when no window is
+wanted. "The CLIP weights" are fetched once per machine (about 600 MB; the command is in
+[For teachers](docs/teachers.md)).
+
+The robot body ships in this repository, in `bodies/mujoco` (its own environment: MuJoCo,
+the G1, the photo gallery). Set it up once with `cd bodies/mujoco && uv sync`.
+
+## Use it in your own code
+
+ubrain ships as compiled wheels in `wheels/` (Windows, macOS, Linux; Python 3.11-3.13).
+Install it into your project from this folder -- with uv, record the folder in your
+project's `pyproject.toml` and add ubrain:
+
+```toml
+[tool.uv]
+find-links = ["/path/to/ubrain/wheels"]
+```
+
+```bash
+uv add "ubrain==0.13.0.dev1"
+# or with pip:  pip install "ubrain==0.13.0.dev1" --find-links /path/to/ubrain/wheels
+```
+
+```python
+from ubrain import Brain, Channel, Manifest, profile
+body = Manifest("my-app", "v1", (Channel("situation", "event", 3),
+                                 Channel("reward", "reward", 1),
+                                 Channel("action", "choice", 2)))
+brain = Brain(profile("player"), body)
+action = brain.tick({"situation": [1, 0, 0], "reward": None})["action"]
+```
+
+Extras, each installed only when you ask for it: `ubrain[vision]` (CLIP as a sense: torch,
+transformers), `ubrain[game]` (Gymnasium games as a body), `ubrain[video]` (MP4 recording),
+`ubrain[plot]` (matplotlib, for the lab plots).
+
+The full guide -- the ten profiles, your own anatomy, plugging in a model, playing a game,
+connecting a robot -- is [Using ubrain in your own code](docs/using.md).
+
+## The manual
+
+- [Quickstart](docs/quickstart.md): install, run, what you are looking at
+- [Using ubrain in your own code](docs/using.md): install from the wheels, write your own
+- [Concepts](docs/concepts.md): regions, wiring, bodies, codecs and certificates
+- [Labs](docs/labs/README.md): five laboratory sessions with exercises
+- [For teachers](docs/teachers.md): running the labs with a class
+
+## Three layers
+
+| layer | what | examples |
+|---|---|---|
+| **codecs** (plug-in) | frozen AI models that turn the world into codes | CLIP (`ubrain[vision]`) |
+| **the brain** | regions wired by a profile, stepped one event at a time; numpy only | hippocampus, cortex, prefrontal cortex, striatum, cerebellum, salience, thalamus, neuromodulators |
+| **bodies** (plug-in) | anything that sends senses and takes actions | the MuJoCo G1 (over a small protocol), a Gymnasium game with discrete states (`ubrain.bodies.gym`) |
+
+```python
+from ubrain import Brain, profile
+brain = Brain(profile("player"), body_manifest)
+action = brain.tick({"situation": s, "reward": r})["action"]
+```
+
+## Status
+
+Pre-release, 0.13.0.dev1: sixteen regions in ten profiles. The cerebellum (a forward
+model, a timed brace, walking adaptation); the striatum; the hippocampus (an episode, and a
+store that acts) and the hand-over from it to the striatum; the cortex's slow store; the
+prefrontal cortex's working memory (active and silent); the salience gate and the mode
+controller; the thalamus; and three neuromodulators (acetylcholine, noradrenaline,
+serotonin). The regions are certified copies from a research engine in which every law is
+written down before it is measured; ubrain never changes a region's code by hand. How the
+engine is built is the subject of *The Untrained Brain Series*, Volume 2: *Building the
+Brain Engine* (in preparation).
+
+Copyright 2026 Hong Jeong. The examples, documentation and profiles are under the
+Apache License 2.0 (`LICENSE`); the ubrain package is distributed compiled, under
+`LICENSE-BINARY`: free for any use, commercial included; you may ship it unmodified inside
+what you build, but not republish it on its own, modify it or reverse-engineer it.
+The robot body in `bodies/mujoco` is Apache-2.0, with third-party parts under their own
+licences (its `NOTICE`).

@@ -1,0 +1,19 @@
+# The player: a body that shows a situation and pays a reward (a bandit, a game).
+# The striatum learns a value per (situation, action) from each outcome and
+# releases actions by the Go race. No cerebellum, no walking: the same Brain, a
+# different anatomy, and not one line of brain code changed for it.
+
+[brain]
+name = "player"
+contract = "1.0"
+
+[regions."basal_ganglia.striatum"]   # the measured setting: eta 0.1, values from 0.5
+eta = 0.1
+q0 = 0.5
+
+[inputs]
+"basal_ganglia.striatum.state" = "situation"   # an event: which situation this is
+"basal_ganglia.striatum.reward" = "reward"     # the outcome of the last action
+
+[outputs]
+action = "basal_ganglia.striatum"

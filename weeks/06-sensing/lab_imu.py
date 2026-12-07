@@ -60,8 +60,9 @@ import soc4180
 from soc4180.walking import GaitParams, WalkingController
 
 SITE = "torso"          # or "pelvis": the G1 has one IMU at each
-ALPHA0 = 0.995
-GYRO_BIAS = 0.02        # rad/s on the roll axis when N is on
+# SITE = "pelvis"
+ALPHA0 = 0.990
+GYRO_BIAS = 0.025        # rad/s on the roll axis when N is on
 ACCEL_NOISE = 0.5       # m/s^2 standard deviation when N is on
 
 
@@ -86,6 +87,13 @@ def my_filter(roll: float, pitch: float, gyro, accel, dt: float, alpha: float):
     roll = alpha * (roll + gyro[0] * dt) + (1 - alpha) * acc_roll
     pitch = alpha * (pitch + gyro[1] * dt) + (1 - alpha) * acc_pitch
     return roll, pitch
+
+    # roll = roll + gyro[0] * dt
+    # pitch = pitch + gyro[1] * dt
+    # return roll, pitch
+
+
+    
 
 
 # --- 2. from angles to arrows, and the answer key ------------------------------------------

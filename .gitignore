@@ -249,6 +249,12 @@ MUJOCO_LOG.TXT
 weeks/exam_midterm/*
 !weeks/exam_midterm/overview.md
 
+# Final: the same rule. Only the study guide (overview.md and its PDF) may be
+# published; the exam paper and its answer key stay off git.
+weeks/exam_final/*
+!weeks/exam_final/overview.md
+!weeks/exam_final/overview.pdf
+
 # Part II: vendor/ubrain/ubrain_vendor.py unpacks the wheel here on first run
 vendor/ubrain/.unpacked/
 !vendor/ubrain/wheels/

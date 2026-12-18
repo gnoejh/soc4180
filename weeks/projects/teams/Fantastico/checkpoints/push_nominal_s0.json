@@ -1,0 +1,16 @@
+{
+ "world": "nominal",
+ "seed": 0,
+ "steps": 3002368,
+ "envs": 8,
+ "n_steps": 512,
+ "batch_size": 1024,
+ "n_epochs": 5,
+ "learning_rate": 0.0003,
+ "gamma": 0.99,
+ "log_std_init": -2.0,
+ "net_arch": [
+  128,
+  128
+ ]
+}

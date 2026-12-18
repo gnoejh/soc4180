@@ -1,0 +1,43 @@
+results_back.csv: 5400 episodes, 10 per cell, push from behind (+x)
+
+thresholds (N); gap = random_sK - nominal_sK; CHECK needs a gap >= 20 N in every CHECK world for every seed
+
+| test world | nominal_s0 | random_s0 | gap | nominal_s1 | random_s1 | gap | nominal_s2 | random_s2 | gap | in CHECK |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| nominal | 0 | 0 | +0 NOT | 0 | 0 | +0 NOT | 0 | 0 | +0 NOT | yes |
+| heavy (+15 kg) | 100 | 80 | -20 NOT | 80 | 80 | +0 NOT | 80 | 60 | -20 NOT | yes |
+| heavy (+25 kg) | - | 100 | n/a | - | 100 | n/a | 100 | 80 | -20 | no |
+| ice (friction 0.2) | 60 | 0 | -60 NOT | 60 | 60 | +0 NOT | 0 | 0 | +0 NOT | yes |
+| weak servos (kp 0.6) | 60 | 0 | -60 NOT | 0 | 0 | +0 NOT | 0 | 0 | +0 NOT | yes |
+
+episodes stood, the three seeds pooled (10 x 3 runs per cell)
+
+| test world | policy (3 seeds pooled) | 0 N | 60 N | 80 N | 100 N | 120 N | 140 N |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| nominal | PPO nominal_s0-2 | 30/30 | 7/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+| nominal | PPO random_s0-2 | 30/30 | 8/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+| heavy (+15 kg) | PPO nominal_s0-2 | 28/30 | 30/30 | 29/30 | 10/30 | 5/30 | 1/30 |
+| heavy (+15 kg) | PPO random_s0-2 | 30/30 | 30/30 | 20/30 | 0/30 | 0/30 | 0/30 |
+| heavy (+25 kg) | PPO nominal_s0-2 | 10/30 | 14/30 | 16/30 | 19/30 | 9/30 | 9/30 |
+| heavy (+25 kg) | PPO random_s0-2 | 30/30 | 30/30 | 30/30 | 25/30 | 0/30 | 0/30 |
+| ice (friction 0.2) | PPO nominal_s0-2 | 30/30 | 22/30 | 7/30 | 1/30 | 0/30 | 0/30 |
+| ice (friction 0.2) | PPO random_s0-2 | 30/30 | 17/30 | 7/30 | 0/30 | 0/30 | 0/30 |
+| weak servos (kp 0.6) | PPO nominal_s0-2 | 30/30 | 9/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+| weak servos (kp 0.6) | PPO random_s0-2 | 30/30 | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+
+seed 0  nominal                PPO random_s0 0 N   PPO nominal_s0 0 N   NOT
+seed 0  heavy (+15 kg)         PPO random_s0 80 N   PPO nominal_s0 100 N   NOT
+seed 0  ice (friction 0.2)     PPO random_s0 0 N   PPO nominal_s0 60 N   NOT
+seed 0  weak servos (kp 0.6)   PPO random_s0 0 N   PPO nominal_s0 60 N   NOT
+seed 1  nominal                PPO random_s1 0 N   PPO nominal_s1 0 N   NOT
+seed 1  heavy (+15 kg)         PPO random_s1 80 N   PPO nominal_s1 80 N   NOT
+seed 1  ice (friction 0.2)     PPO random_s1 60 N   PPO nominal_s1 60 N   NOT
+seed 1  weak servos (kp 0.6)   PPO random_s1 0 N   PPO nominal_s1 0 N   NOT
+seed 2  nominal                PPO random_s2 0 N   PPO nominal_s2 0 N   NOT
+seed 2  heavy (+15 kg)         PPO random_s2 60 N   PPO nominal_s2 80 N   NOT
+seed 2  ice (friction 0.2)     PPO random_s2 0 N   PPO nominal_s2 0 N   NOT
+seed 2  weak servos (kp 0.6)   PPO random_s2 0 N   PPO nominal_s2 0 N   NOT
+
+0 of 12 comparisons ok -> CHECK FAIL
+
+saved D:\DLSV Projects\soc4180\weeks\projects\teams\Fantastico\thresholds_back.png

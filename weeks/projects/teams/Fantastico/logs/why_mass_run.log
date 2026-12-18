@@ -1,0 +1,141 @@
+mass sweep: 6 worlds x 18 policies x 6 forces x 10 episodes = 6480 episodes, 6 processes, push sideways (90 deg), 0.2 s
+a force stands if >= 80% of the episodes stand
+
+6480 episodes in 276 s -> C:\Users\arjin\soc4180\weeks\projects\teams\Fantastico\results_mass.csv
+
+episodes stood out of 10
+world          policy               0 N    60 N    80 N   100 N   120 N   140 N   threshold
+mass +0 kg     hold                  10      10       0       0       0       0          60
+mass +0 kg     PPO nominal           10      10      10       0       0       0          80
+mass +0 kg     PPO random            10      10      10       9       1       0         100
+mass +0 kg     PPO friction_s0       10      10      10       1       0       0          80
+mass +0 kg     PPO friction_s1       10      10       9       6       0       0          80
+mass +0 kg     PPO friction_s2       10      10      10       6       0       0          80
+mass +0 kg     PPO kp_s0             10      10      10       0       0       0          80
+mass +0 kg     PPO kp_s1             10      10      10       0       0       0          80
+mass +0 kg     PPO kp_s2             10      10      10       0       0       0          80
+mass +0 kg     PPO mass_s0           10      10      10       5       0       0          80
+mass +0 kg     PPO mass_s1           10      10      10       0       0       0          80
+mass +0 kg     PPO mass_s2           10      10       8       0       0       0          80
+mass +0 kg     PPO nominal_s0        10      10       4       0       0       0          60
+mass +0 kg     PPO nominal_s1        10      10       3       0       0       0          60
+mass +0 kg     PPO nominal_s2        10      10      10       0       0       0          80
+mass +0 kg     PPO random_s0         10      10      10       0       0       0          80
+mass +0 kg     PPO random_s1         10      10      10       0       0       0          80
+mass +0 kg     PPO random_s2         10      10       1       0       0       0          60
+
+mass +5 kg     hold                  10       3       0       0       0       0           0
+mass +5 kg     PPO nominal           10      10      10       8       0       0         100
+mass +5 kg     PPO random            10      10      10      10       9       0         120
+mass +5 kg     PPO friction_s0       10      10      10      10       0       0         100
+mass +5 kg     PPO friction_s1       10      10      10      10       0       0         100
+mass +5 kg     PPO friction_s2       10      10       8       4       0       0          80
+mass +5 kg     PPO kp_s0             10      10      10       7       0       0          80
+mass +5 kg     PPO kp_s1             10      10      10       0       0       0          80
+mass +5 kg     PPO kp_s2             10      10      10       8       0       0         100
+mass +5 kg     PPO mass_s0           10      10      10      10       0       0         100
+mass +5 kg     PPO mass_s1           10      10      10       8       0       0         100
+mass +5 kg     PPO mass_s2           10      10      10       0       0       0          80
+mass +5 kg     PPO nominal_s0        10      10      10       0       0       0          80
+mass +5 kg     PPO nominal_s1        10      10       9       1       0       0          80
+mass +5 kg     PPO nominal_s2        10      10      10       0       0       0          80
+mass +5 kg     PPO random_s0         10      10      10       9       0       0         100
+mass +5 kg     PPO random_s1         10      10      10       8       0       0         100
+mass +5 kg     PPO random_s2         10      10       5       0       0       0          60
+
+mass +10 kg    hold                   1       0       0       0       0       0           -
+mass +10 kg    PPO nominal           10      10      10       2       0       0          80
+mass +10 kg    PPO random            10      10      10      10       9       1         120
+mass +10 kg    PPO friction_s0       10      10      10      10       1       0         100
+mass +10 kg    PPO friction_s1       10      10      10      10       4       0         100
+mass +10 kg    PPO friction_s2       10       1       0       0       0       0           0
+mass +10 kg    PPO kp_s0             10      10      10      10       0       0         100
+mass +10 kg    PPO kp_s1             10      10      10       3       0       0          80
+mass +10 kg    PPO kp_s2             10      10      10      10       0       0         100
+mass +10 kg    PPO mass_s0           10      10      10      10       7       0         100
+mass +10 kg    PPO mass_s1           10      10      10      10       1       0         100
+mass +10 kg    PPO mass_s2           10      10      10       7       0       0          80
+mass +10 kg    PPO nominal_s0        10      10      10       4       0       0          80
+mass +10 kg    PPO nominal_s1        10      10      10       4       0       0          80
+mass +10 kg    PPO nominal_s2        10      10      10      10       0       0         100
+mass +10 kg    PPO random_s0         10      10      10       8       0       0         100
+mass +10 kg    PPO random_s1         10      10      10       9       0       0         100
+mass +10 kg    PPO random_s2         10      10      10       0       0       0          80
+
+mass +15 kg    hold                   0       0       0       0       0       0           -
+mass +15 kg    PPO nominal           10      10       8       0       0       0          80
+mass +15 kg    PPO random            10      10      10      10      10       2         120
+mass +15 kg    PPO friction_s0       10      10      10      10       3       0         100
+mass +15 kg    PPO friction_s1       10      10      10      10       5       0         100
+mass +15 kg    PPO friction_s2        5       0       0       0       0       0           -
+mass +15 kg    PPO kp_s0             10      10      10       9       1       0         100
+mass +15 kg    PPO kp_s1             10      10       4       3       0       0          60
+mass +15 kg    PPO kp_s2             10      10      10      10       1       0         100
+mass +15 kg    PPO mass_s0           10      10      10      10      10       0         120
+mass +15 kg    PPO mass_s1           10      10      10      10       3       0         100
+mass +15 kg    PPO mass_s2           10      10      10       9       0       0         100
+mass +15 kg    PPO nominal_s0         8      10      10       8       1       0         100
+mass +15 kg    PPO nominal_s1        10      10      10       6       0       0          80
+mass +15 kg    PPO nominal_s2        10      10      10      10       0       0         100
+mass +15 kg    PPO random_s0         10      10      10       3       0       0          80
+mass +15 kg    PPO random_s1         10      10      10      10       0       0         100
+mass +15 kg    PPO random_s2         10      10      10       0       0       0          80
+
+mass +20 kg    hold                   0       0       0       0       0       0           -
+mass +20 kg    PPO nominal           10       6       0       0       0       0           0
+mass +20 kg    PPO random            10      10      10      10       8       2         120
+mass +20 kg    PPO friction_s0       10      10      10       7       1       0          80
+mass +20 kg    PPO friction_s1       10      10      10       8       0       0         100
+mass +20 kg    PPO friction_s2        0       0       0       0       0       0           -
+mass +20 kg    PPO kp_s0             10      10      10       3       1       0          80
+mass +20 kg    PPO kp_s1             10       3       0       0       0       0           0
+mass +20 kg    PPO kp_s2             10      10      10       4       1       0          80
+mass +20 kg    PPO mass_s0           10      10      10      10      10       0         120
+mass +20 kg    PPO mass_s1           10      10      10      10       2       0         100
+mass +20 kg    PPO mass_s2           10      10      10      10       0       0         100
+mass +20 kg    PPO nominal_s0         0       0       0       0       0       0           -
+mass +20 kg    PPO nominal_s1        10       9       7       3       1       0          60
+mass +20 kg    PPO nominal_s2        10      10      10      10       3       0         100
+mass +20 kg    PPO random_s0         10      10       9       1       0       0          80
+mass +20 kg    PPO random_s1         10      10      10       3       0       0          80
+mass +20 kg    PPO random_s2         10      10      10       1       0       0          80
+
+mass +25 kg    hold                   0       0       0       0       0       0           -
+mass +25 kg    PPO nominal            9       0       0       0       0       0           0
+mass +25 kg    PPO random            10      10      10      10       4       1         100
+mass +25 kg    PPO friction_s0       10      10       6       0       0       0          60
+mass +25 kg    PPO friction_s1       10       6       1       1       0       0           0
+mass +25 kg    PPO friction_s2        0       0       0       0       0       0           -
+mass +25 kg    PPO kp_s0              4       3       2       0       0       0           -
+mass +25 kg    PPO kp_s1              0       0       0       0       0       0           -
+mass +25 kg    PPO kp_s2             10       3       0       0       0       0           0
+mass +25 kg    PPO mass_s0            7       7       7       5       3       0           -
+mass +25 kg    PPO mass_s1            9       9       4       3       0       0          60
+mass +25 kg    PPO mass_s2           10      10      10       2       0       0          80
+mass +25 kg    PPO nominal_s0         0       0       0       0       0       0           -
+mass +25 kg    PPO nominal_s1         0       0       0       0       0       0           -
+mass +25 kg    PPO nominal_s2        10      10      10       6       2       0          80
+mass +25 kg    PPO random_s0         10       9       2       1       0       0          60
+mass +25 kg    PPO random_s1         10      10       4       0       0       0          60
+mass +25 kg    PPO random_s2         10      10       9       4       0       0          80
+
+(a) threshold gap  random_sK - nominal_sK  (N)
+world            seed 0   seed 1   seed 2     mean
+mass +0 kg           20       20      -20      6.7
+mass +5 kg           20       20      -20      6.7
+mass +10 kg          20       20      -20      6.7
+mass +15 kg         -20       20      -20     -6.7
+mass +20 kg           -       20      -20      0.0
+mass +25 kg           -        -        0      0.0
+
+(b) mean threshold over seeds, by training family (N)
+world             hold   nominal    random      mass  friction        kp
+mass +0 kg          60      66.7      73.3      80.0      80.0      80.0
+mass +5 kg           0      80.0      86.7      93.3      93.3      86.7
+mass +10 kg          -      86.7      93.3      93.3      66.7      93.3
+mass +15 kg          -      93.3      86.7     106.7     100.0      86.7
+mass +20 kg          -      80.0      80.0     106.7      90.0      53.3
+mass +25 kg          -      80.0      66.7      70.0      30.0       0.0
+
+read: (a) does the gap grow with mass? (b) in heavy worlds is mass close to random,
+and friction / kp far from it? Use only these numbers (and results.csv) in the report.
